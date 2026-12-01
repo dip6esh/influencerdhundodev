@@ -1,0 +1,572 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Influencer Dhundo design system.
+ * Brand: black + saffron (from the logo: #000000 and #CC7438). Fonts are fixed.
+ * Surfaces are clean off-white and white; borders are light warm grey.
+ * 60-30-10: ~60% off-white/white surfaces, ~30% black and soft greys, ~10% saffron.
+ * Saffron is reserved for the main call to action and the logo wordmark. Never use it for big areas,
+ * tags, icons or decoration. Use ink / muted tones for those. Text on saffron is always black
+ * (6.1:1); white on saffron fails AA at normal sizes. Use saffrondeep for saffron text on light.
+ * Green (the old "teal" token names are kept so existing pages still work) is for success states only.
+ * All colors are oklch tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-sans: var(--font-body-family);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-inksoft: var(--inksoft);
+  --color-saffron: var(--saffron);
+  --color-saffronhover: var(--saffronhover);
+  --color-saffrondeep: var(--saffrondeep);
+  --color-saffrontint: var(--saffrontint);
+  --color-teal: var(--teal);
+  --color-tealdeep: var(--tealdeep);
+  --color-rose: var(--rose);
+  --color-sand: var(--sand);
+
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.05), 0 6px 20px -8px oklch(0 0 0 / 0.12);
+  --shadow-pop: 0 2px 4px oklch(0 0 0 / 0.06), 0 16px 40px -12px oklch(0 0 0 / 0.22);
+
+  --animate-fade-up: fade-up 0.4s ease both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --radius: 0.625rem;
+  --font-display-family: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-body-family: "DM Sans", ui-sans-serif, sans-serif;
+
+  /* Brand */
+  --ink: oklch(0 0 0); /* logo black */
+  --saffron: oklch(0.646 0.133 52); /* logo saffron #CC7438 */
+  --saffronhover: oklch(0.591 0.128 51); /* hover for saffron fills (black text 4.9:1) */
+  --saffrondeep: oklch(0.45 0.09 52); /* dark saffron-brown for text/icons on light surfaces (7.7:1, quiet) */
+  --saffrontint: oklch(0.968 0.014 70); /* very light warm wash for badges and highlights */
+
+  /* Neutrals */
+  --cream: oklch(0.982 0.003 85); /* page background */
+  --paper: oklch(1 0 0); /* cards */
+  --sand: oklch(0.949 0.007 89); /* subtle fills, section bands */
+  --inksoft: oklch(0.462 0.011 78); /* secondary text (6.7:1 on page bg) */
+
+  /* Status (names kept from the old palette) */
+  --teal: oklch(0.472 0.091 161); /* success green */
+  --tealdeep: oklch(0.384 0.083 155);
+  --rose: oklch(0.512 0.169 31); /* error red */
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--saffron);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sand);
+  --muted-foreground: var(--inksoft);
+  --accent: var(--teal);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: var(--rose);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.915 0.006 85);
+  --input: oklch(0.64 0.01 85); /* form control outline, >= 3:1 on white */
+  --ring: var(--saffron);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body-family);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display-family);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--saffron) 35%, white);
+    color: black;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Solid white surface with a hairline border and soft shadow.
+   (Name kept from the old frosted-glass style so existing pages pick it up.) */
+@utility glass-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+/* Form field label: sentence case, readable size. */
+@utility label-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--foreground);
+}
+
+/* Page width: wide, but not edge to edge. ~1360px max, fluid side padding. */
+@utility page-container {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion layer (see src/components/motion.tsx)                         */
+/* No colors, fonts or copy are defined here: only movement.            */
+/* ------------------------------------------------------------------ */
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Cross-fade between pages. Header, progress bar and cursor stay put. */
+.vt-header {
+  view-transition-name: site-header;
+}
+.vt-progress {
+  view-transition-name: scroll-progress;
+}
+.vt-cursor {
+  view-transition-name: cursor-ring;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out 0.18s ease both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 28px), 0) scale(0.98);
+}
+.reveal[data-state="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headline words */
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 115%, 0) rotate(4deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.word-rise {
+  transform-origin: 0 100%;
+  animation: word-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.word-rise-view {
+  transform-origin: 0 100%;
+}
+[data-motion="armed"] .word-rise-view {
+  opacity: 0;
+  transform: translate3d(0, 115%, 0) rotate(4deg);
+}
+[data-motion="live"] .word-rise-view {
+  animation: word-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Hero backdrop: faint dot grid that lights up under the cursor */
+.hero-dots {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 13%, transparent) 1.25px,
+    transparent 1.75px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
+}
+.hero-dots-spot {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 60%, transparent) 1.4px,
+    transparent 1.9px
+  );
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 40%), #000, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 40%), #000, transparent 75%);
+  opacity: var(--spot, 0);
+  transition: opacity 0.4s ease;
+}
+
+/* Floating hero icons */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(1.5deg);
+  }
+}
+.float-y {
+  animation: float-y var(--float-dur, 6s) ease-in-out var(--float-delay, 0s) infinite;
+}
+@keyframes pop-in {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.enter-pop {
+  animation: pop-in 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+/* Diagram choreography: wrap in <MotionScene>, mark children with .m-* */
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(7deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes nudge-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+@keyframes travel {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 0.5rem);
+    opacity: 0;
+  }
+}
+[data-motion="armed"] .m-draw {
+  transform: scaleX(0);
+}
+[data-motion="live"] .m-draw {
+  animation: draw-x 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+[data-motion="armed"] .m-pop {
+  opacity: 0;
+}
+[data-motion="live"] .m-pop {
+  animation: pop-in 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) var(--m-delay, 0.6s) both;
+}
+[data-motion="live"] .m-shake {
+  animation: shake 0.8s ease-in-out 0.7s both;
+}
+[data-motion="live"] .m-nudge {
+  animation: nudge-x 1.8s ease-in-out 1s infinite;
+}
+.m-travel {
+  opacity: 0;
+}
+[data-motion="live"] .m-travel {
+  animation: travel 2.2s ease-in-out 1.3s infinite;
+}
+
+/* Tap / click feedback for buttons and calls to action */
+.press {
+  transition:
+    transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.press:hover {
+  box-shadow: var(--shadow-pop);
+}
+.press:active {
+  transform: scale(0.95);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Live creator strip + interactive cards (see components/live-creators) */
+/* ------------------------------------------------------------------ */
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes live-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.live-card-in {
+  animation: live-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.live-card {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.3s ease;
+  will-change: transform;
+}
+.live-card:hover {
+  box-shadow: var(--shadow-pop);
+}
+.live-card-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), oklch(1 0 0 / 0.34), transparent 55%);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* "Big things start local": the hero's dot grid, fading out at both ends so it joins its neighbours without a seam */
+.hero-dots.cta-dots {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Creator cards on Discover (see components/creator-card)             */
+/* ------------------------------------------------------------------ */
+
+/* Scroll layer. A CSS scroll-driven animation: the browser ties it to the scroll position (down plays
+   it forwards, up plays it backwards) and runs it off the main thread, so it never stutters.
+   Where it is unsupported the cards simply appear, with hover effects intact. */
+@keyframes dcard-rise {
+  from {
+    transform: translate3d(0, 96px, 0) scale(0.88) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dcard-scroll {
+      transform-origin: 50% 90%;
+      animation: dcard-rise cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-timeline: view();
+      /* Plays while the card is actually on screen: it starts once about a quarter of the card is
+         visible (not at the very bottom edge) and finishes before the card is fully in. Each column
+         starts a little later (--lag), so a row ripples in. Scrolling back up plays it in reverse. */
+      animation-range: entry calc(26% + var(--lag, 0%)) entry calc(82% + var(--lag, 0%));
+    }
+  }
+}
+
+/* Cursor layer: tilt, lift and a spring-like settle. */
+.dcard-tilt {
+  transform: perspective(1000px) translate3d(0, var(--lift, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .dcard-tilt {
+    transform: none;
+    transition: none;
+  }
+}
