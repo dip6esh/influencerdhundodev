@@ -1289,6 +1289,21 @@ function CityChip({ city, onPick }: { city: string; onPick: () => void }) {
   );
 }
 
+/**
+ * Phones and tablets: every chip stays in a plain wrapped list (all of them reachable), but they
+ * fly in from alternating sides as the list scrolls into view and keep drifting a little in
+ * opposite directions while you scroll past, like the two rows on wide screens.
+ */
+function chipMotion(i: number, n: number, flip: 1 | -1): Css {
+  const a = (i / n) * 0.5;
+  const r = soft(a, a + 0.35);
+  const dir = (i % 2 ? 1 : -1) * flip;
+  return {
+    opacity: r,
+    transform: `translate3d(calc((1 - ${r}) * ${dir * 36}px + (0.5 - var(--s, 0.5)) * ${dir * -26}px), calc((1 - ${r}) * 22px), 0) scale(calc(0.8 + 0.2 * ${r}))`,
+  };
+}
+
 function BrowseSection({
   openDiscover,
 }: {
@@ -1296,6 +1311,8 @@ function BrowseSection({
 }) {
   const cats = useScrollVars<HTMLDivElement>();
   const cities = useScrollVars<HTMLDivElement>();
+  const catsSmall = useScrollVars<HTMLDivElement>(0.95, 0.6);
+  const citiesSmall = useScrollVars<HTMLDivElement>(0.95, 0.6);
   const half = Math.ceil(POPULAR_CITIES.length / 2);
   const rows = [POPULAR_CITIES.slice(0, half), POPULAR_CITIES.slice(half)];
   const catHalf = Math.ceil(POPULAR_CATEGORIES.length / 2);
@@ -1307,10 +1324,12 @@ function BrowseSection({
           <PillTitle>Browse by category</PillTitle>
         </Reveal>
 
-        {/* Phones and tablets: a plain wrapped list, right-aligned like the title */}
-        <div className="mt-10 flex flex-wrap justify-end gap-3 md:mt-14 lg:hidden">
-          {POPULAR_CATEGORIES.map((c) => (
-            <CategoryChip key={c} category={c} onPick={() => openDiscover({ category: c })} />
+        {/* Phones and tablets: a wrapped list, right-aligned like the title, with scroll-linked motion */}
+        <div ref={catsSmall} className="mt-10 flex flex-wrap justify-end gap-3 md:mt-14 lg:hidden">
+          {POPULAR_CATEGORIES.map((c, i) => (
+            <div key={c} className="will-change-transform" style={chipMotion(i, POPULAR_CATEGORIES.length, 1)}>
+              <CategoryChip category={c} onPick={() => openDiscover({ category: c })} />
+            </div>
           ))}
         </div>
 
@@ -1336,9 +1355,11 @@ function BrowseSection({
         </Reveal>
 
         {/* Phones and tablets: a plain wrapped list, every city within reach */}
-        <div className="mt-10 flex flex-wrap gap-3 md:mt-14 lg:hidden">
-          {POPULAR_CITIES.map((c) => (
-            <CityChip key={c} city={c} onPick={() => openDiscover({ city: c })} />
+        <div ref={citiesSmall} className="mt-10 flex flex-wrap gap-3 md:mt-14 lg:hidden">
+          {POPULAR_CITIES.map((c, i) => (
+            <div key={c} className="will-change-transform" style={chipMotion(i, POPULAR_CITIES.length, -1)}>
+              <CityChip city={c} onPick={() => openDiscover({ city: c })} />
+            </div>
           ))}
         </div>
 
