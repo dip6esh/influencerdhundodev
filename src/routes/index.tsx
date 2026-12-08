@@ -26,7 +26,6 @@ import {
 } from "@/lib/directory-data";
 import { cn } from "@/lib/utils";
 import {
-  ArrowDown,
   ArrowRight,
   BadgeCheck,
   Camera,
@@ -587,7 +586,7 @@ function MockCard({
   return (
     <Tilt max={9}>
       <div
-        className="relative rounded-[1.75rem] bg-card p-6 text-card-foreground shadow-[0_28px_70px_-30px_oklch(0.45_0.09_52/0.4)] ring-1 ring-border sm:p-9"
+        className="relative rounded-[1.75rem] bg-card p-5 text-card-foreground shadow-[0_28px_70px_-30px_oklch(0.45_0.09_52/0.4)] ring-1 ring-border sm:p-9"
         aria-hidden="true"
       >
         {floaters}
@@ -595,7 +594,7 @@ function MockCard({
           <span>{left}</span>
           <span>{right}</span>
         </div>
-        <div className="mt-6 sm:mt-8">{children}</div>
+        <div className="mt-4 sm:mt-8">{children}</div>
       </div>
     </Tilt>
   );
@@ -619,13 +618,13 @@ function FindMock() {
         </>
       }
     >
-      <div className="space-y-3.5">
+      <div className="space-y-2.5 sm:space-y-3.5">
         {rows.map(({ icon: Icon, label, text }, k) => {
           const a = 0.04 + k * 0.17;
           return (
             <div
               key={label}
-              className="flex items-center gap-3 rounded-full bg-background px-5 py-4 ring-1 ring-border sm:px-6 sm:py-[1.15rem]"
+              className="flex items-center gap-3 rounded-full bg-background px-5 py-3 ring-1 ring-border sm:px-6 sm:py-[1.15rem]"
               style={rise(a, a + 0.12, 26)}
             >
               <Icon className="size-5 text-muted-foreground" />
@@ -641,7 +640,7 @@ function FindMock() {
         })}
       </div>
       <div
-        className="relative mt-6 flex items-center justify-center gap-2 overflow-hidden rounded-full bg-primary py-4 text-lg font-semibold text-primary-foreground sm:mt-7 sm:py-[1.15rem]"
+        className="relative mt-4 flex items-center justify-center gap-2 overflow-hidden rounded-full bg-primary py-3.5 text-lg font-semibold text-primary-foreground sm:mt-7 sm:py-[1.15rem]"
         style={{
           opacity: soft(0.6, 0.72),
           transform: `translate3d(0, calc((1 - ${soft(0.6, 0.72)}) * 24px), 0) scale(calc(1 - 0.05 * ${press}))`,
@@ -694,7 +693,7 @@ function CheckMock() {
           />
         </div>
       </div>
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2 sm:mt-6">
         {["Surat", "Food", "8.2K followers"].map((t, k) => (
           <span
             key={t}
@@ -705,13 +704,13 @@ function CheckMock() {
           </span>
         ))}
       </div>
-      <div className="mt-6 grid grid-cols-3 gap-3">
+      <div className="mt-4 grid grid-cols-3 gap-3 sm:mt-6">
         {thumbs.map((tone, i) => {
           const a = 0.4 + i * 0.09;
           return (
             <div
               key={i}
-              className={cn("flex aspect-[3/4] items-center justify-center rounded-2xl", tone)}
+              className={cn("flex aspect-[4/3] items-center justify-center rounded-2xl sm:aspect-[3/4]", tone)}
               style={{
                 opacity: soft(a, a + 0.16),
                 transform: `translate3d(0, calc((1 - ${soft(a, a + 0.16)}) * 40px), 0) rotate(calc((1 - ${soft(a, a + 0.16)}) * ${i % 2 ? 7 : -7}deg))`,
@@ -722,7 +721,7 @@ function CheckMock() {
           );
         })}
       </div>
-      <div className="mt-6 flex items-baseline justify-between border-t border-border pt-5">
+      <div className="mt-4 flex items-baseline justify-between border-t border-border pt-4 sm:mt-6 sm:pt-5">
         <span className="text-base text-muted-foreground">Reels from</span>
         <span
           className="origin-right font-display text-3xl font-semibold"
@@ -797,7 +796,7 @@ function ConnectMock() {
           Perfect, let's do it.
         </div>
       </div>
-      <div className="mt-7 flex items-center gap-3">
+      <div className="mt-5 flex items-center gap-3 sm:mt-7">
         <div className="flex-1 rounded-full bg-background px-5 py-3.5 text-base text-muted-foreground ring-1 ring-border">
           Message
         </div>
@@ -1020,10 +1019,6 @@ function StorySteps() {
 
   return (
     <>
-      {/* Phones get their own layout (StepsMobile): the pinned story needs room to breathe. */}
-      <StepsMobile />
-
-      <div className="hidden md:block">
       <div ref={outer} className="relative motion-reduce:hidden">
         <div ref={stage} className="sticky" style={{ top: STICKY_TOP }}>
           <div
@@ -1035,9 +1030,9 @@ function StorySteps() {
               <StoryTitle />
             </div>
 
-            <div className="absolute inset-x-0 top-20 bottom-0 grid grid-rows-[minmax(0,1fr)_auto] gap-2 md:top-24 md:grid-cols-[0.9fr_1.1fr] md:grid-rows-1 md:gap-10">
+            <div className="absolute inset-x-0 top-[4.25rem] bottom-0 grid grid-rows-[auto_minmax(0,1fr)] gap-1 md:top-24 md:grid-cols-[0.9fr_1.1fr] md:grid-rows-1 md:gap-10">
               {/* Cards */}
-              <div ref={visualCol} className="relative order-1 md:order-2">
+              <div ref={visualCol} className="relative order-2">
                 {STORY_STEPS.map((step, i) => (
                   <div
                     key={step.n}
@@ -1064,7 +1059,7 @@ function StorySteps() {
               </div>
 
               {/* Icon + words */}
-              <div className="pointer-events-none relative order-2 h-[11.5rem] sm:h-52 md:order-1 md:h-auto">
+              <div className="pointer-events-none relative order-1 h-[9.75rem] sm:h-48 md:h-auto">
                 {STORY_STEPS.map((step, i) => {
                   const Icon = step.icon;
                   return (
@@ -1074,10 +1069,10 @@ function StorySteps() {
                           ref={(el) => {
                             iconEls.current[i] = el;
                           }}
-                          className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground will-change-transform sm:size-16 md:size-20"
+                          className="flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground will-change-transform sm:size-14 md:size-20"
                           style={{ opacity: 0 }}
                         >
-                          <Icon className="size-6 sm:size-8 md:size-9" />
+                          <Icon className="size-6 sm:size-7 md:size-9" />
                         </span>
                         <span
                           ref={(el) => {
@@ -1089,12 +1084,12 @@ function StorySteps() {
                           Step {step.n}
                         </span>
                       </div>
-                      <div className="mt-3 overflow-hidden py-[0.06em] md:mt-6">
+                      <div className="mt-2.5 overflow-hidden py-[0.06em] md:mt-6">
                         <span
                           ref={(el) => {
                             titleEls.current[i] = el;
                           }}
-                          className="block origin-bottom-left font-display text-5xl font-semibold will-change-transform sm:text-6xl md:text-7xl xl:text-8xl"
+                          className="block origin-bottom-left font-display text-[2.75rem] leading-none font-semibold will-change-transform sm:text-6xl md:text-7xl xl:text-8xl"
                           style={{ opacity: 0 }}
                         >
                           {step.title}
@@ -1105,7 +1100,7 @@ function StorySteps() {
                         ref={(el) => {
                           lineEls.current[i] = el;
                         }}
-                        className="mt-2 max-w-[28ch] text-lg text-muted-foreground will-change-transform sm:text-xl md:mt-4 md:text-2xl"
+                        className="mt-1.5 max-w-[28ch] text-base text-muted-foreground will-change-transform sm:text-xl md:mt-4 md:text-2xl"
                         style={{ opacity: 0 }}
                       >
                         {step.line}
@@ -1120,69 +1115,9 @@ function StorySteps() {
         {/* The scroll distance the story plays over */}
         <div aria-hidden="true" style={{ height: `${N * STEP_SCROLL_VH}vh` }} />
       </div>
-      </div>
 
       <StepsStatic />
     </>
-  );
-}
-
-/**
- * Phone layout (below md). The pinned, side-by-side story does not fit a narrow screen: the card
- * would have to shrink to a thumbnail. Here each step is its own short chapter instead: icon and
- * big title first, then the card at full size, which plays its animation as it scrolls into view.
- * A dashed connector with an arrow leads the eye down to the next step.
- */
-function MobileStep({ step, last }: { step: (typeof STORY_STEPS)[number]; last: boolean }) {
-  const Icon = step.icon;
-  const card = useScrollVars<HTMLDivElement>(0.88, 0.5);
-  return (
-    <li>
-      <Reveal>
-        <div className="flex items-center gap-3">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-pop">
-            <Icon className="size-7" />
-          </span>
-          <span className="rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold tabular-nums text-foreground">
-            Step {step.n} of {String(STORY_STEPS.length).padStart(2, "0")}
-          </span>
-        </div>
-        <h3 className="mt-5 font-display text-6xl leading-none font-semibold">
-          {step.title}
-          <span className="text-primary">.</span>
-        </h3>
-        <p className="mt-3 max-w-[26ch] text-lg text-muted-foreground">{step.line}</p>
-      </Reveal>
-
-      {/* Side padding leaves room for the floating icons that overhang the card's corners */}
-      <div ref={card} className="mt-12 px-2">
-        {step.mock}
-      </div>
-
-      {!last && (
-        <div className="mt-10 flex flex-col items-center" aria-hidden="true">
-          <span className="h-10 border-l-2 border-dashed border-primary/60" />
-          <span className="flex size-9 items-center justify-center rounded-full bg-card text-foreground shadow-card ring-1 ring-border">
-            <ArrowDown className="size-4" />
-          </span>
-        </div>
-      )}
-    </li>
-  );
-}
-
-function StepsMobile() {
-  return (
-    <div className="md:hidden">
-      <div className="text-foreground motion-reduce:hidden">
-        <StoryTitle />
-        <ol className="mt-10 space-y-8">
-          {STORY_STEPS.map((step, i) => (
-            <MobileStep key={step.n} step={step} last={i === STORY_STEPS.length - 1} />
-          ))}
-        </ol>
-      </div>
-    </div>
   );
 }
 
@@ -1290,18 +1225,41 @@ function CityChip({ city, onPick }: { city: string; onPick: () => void }) {
 }
 
 /**
- * Phones and tablets: every chip stays in a plain wrapped list (all of them reachable), but they
- * fly in from alternating sides as the list scrolls into view and keep drifting a little in
- * opposite directions while you scroll past, like the two rows on wide screens.
+ * Phones and tablets: the same two rows as on wide screens, each wider than the screen. They slide
+ * sideways in opposite directions as the page scrolls past (the row's scroll position follows the
+ * page scroll), and because each row is a real scroller you can also swipe it, so every pill stays
+ * reachable. Edges fade out to hint that there is more.
  */
-function chipMotion(i: number, n: number, flip: 1 | -1): Css {
-  const a = (i / n) * 0.5;
-  const r = soft(a, a + 0.35);
-  const dir = (i % 2 ? 1 : -1) * flip;
-  return {
-    opacity: r,
-    transform: `translate3d(calc((1 - ${r}) * ${dir * 36}px + (0.5 - var(--s, 0.5)) * ${dir * -26}px), calc((1 - ${r}) * 22px), 0) scale(calc(0.8 + 0.2 * ${r}))`,
-  };
+function DriftRow({
+  reverse,
+  align,
+  children,
+}: {
+  reverse?: boolean;
+  align: "start" | "end";
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useScrollFrame((_y, vh) => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 0) return;
+    const r = el.getBoundingClientRect();
+    // 0 when the row enters the screen, 1 when it leaves; the slide happens in the middle stretch
+    const s = clamp01(((vh - r.top) / (vh + r.height) - 0.15) / 0.7);
+    el.scrollLeft = (reverse ? 1 - s : s) * max;
+  });
+  return (
+    <div
+      ref={ref}
+      className="-mx-[clamp(1.25rem,4vw,3rem)] overflow-x-auto px-[clamp(1.25rem,4vw,3rem)] [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <div className={cn("flex w-max min-w-full gap-3", align === "end" ? "justify-end" : "justify-start")}>
+        {children}
+      </div>
+    </div>
+  );
 }
 
 function BrowseSection({
@@ -1311,8 +1269,6 @@ function BrowseSection({
 }) {
   const cats = useScrollVars<HTMLDivElement>();
   const cities = useScrollVars<HTMLDivElement>();
-  const catsSmall = useScrollVars<HTMLDivElement>(0.95, 0.6);
-  const citiesSmall = useScrollVars<HTMLDivElement>(0.95, 0.6);
   const half = Math.ceil(POPULAR_CITIES.length / 2);
   const rows = [POPULAR_CITIES.slice(0, half), POPULAR_CITIES.slice(half)];
   const catHalf = Math.ceil(POPULAR_CATEGORIES.length / 2);
@@ -1324,12 +1280,14 @@ function BrowseSection({
           <PillTitle>Browse by category</PillTitle>
         </Reveal>
 
-        {/* Phones and tablets: a wrapped list, right-aligned like the title, with scroll-linked motion */}
-        <div ref={catsSmall} className="mt-10 flex flex-wrap justify-end gap-3 md:mt-14 lg:hidden">
-          {POPULAR_CATEGORIES.map((c, i) => (
-            <div key={c} className="will-change-transform" style={chipMotion(i, POPULAR_CATEGORIES.length, 1)}>
-              <CategoryChip category={c} onPick={() => openDiscover({ category: c })} />
-            </div>
+        {/* Phones and tablets: the same two rows, sliding sideways as you scroll (and swipeable) */}
+        <div className="mt-10 space-y-3 md:mt-14 lg:hidden">
+          {catRows.map((row, ri) => (
+            <DriftRow key={ri} align="end" reverse={!!ri}>
+              {row.map((c) => (
+                <CategoryChip key={c} category={c} onPick={() => openDiscover({ category: c })} />
+              ))}
+            </DriftRow>
           ))}
         </div>
 
@@ -1354,12 +1312,14 @@ function BrowseSection({
           <PillTitle as="h3">Or by city</PillTitle>
         </Reveal>
 
-        {/* Phones and tablets: a plain wrapped list, every city within reach */}
-        <div ref={citiesSmall} className="mt-10 flex flex-wrap gap-3 md:mt-14 lg:hidden">
-          {POPULAR_CITIES.map((c, i) => (
-            <div key={c} className="will-change-transform" style={chipMotion(i, POPULAR_CITIES.length, -1)}>
-              <CityChip city={c} onPick={() => openDiscover({ city: c })} />
-            </div>
+        {/* Phones and tablets: the same two rows, sliding the other way */}
+        <div className="mt-10 space-y-3 md:mt-14 lg:hidden">
+          {rows.map((row, ri) => (
+            <DriftRow key={ri} align="start" reverse={!ri}>
+              {row.map((c) => (
+                <CityChip key={c} city={c} onPick={() => openDiscover({ city: c })} />
+              ))}
+            </DriftRow>
           ))}
         </div>
 
