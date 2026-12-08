@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { DropdownSelect } from "@/components/ui-kit";
+import { MobileHome } from "@/components/mobile-home";
 import {
   CountUp,
   HeroStage,
@@ -1568,6 +1569,17 @@ function Landing() {
   const [category, setCategory] = useState("");
   const [pincode, setPincode] = useState("");
 
+  // Phones get their own app-style home (MobileHome); sm and up keep the page below, unchanged.
+  // Both are in the server HTML (CSS picks one); once mounted, only the one in use stays rendered.
+  const [view, setView] = useState<"both" | "phone" | "wide">("both");
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const apply = () => setView(mq.matches ? "wide" : "phone");
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
   const activeCreators = useMemo(() => filterCreators(creators, EMPTY_FILTERS), [creators]);
   const cityCount = useMemo(
     () => new Set(activeCreators.map((c) => c.city).filter(Boolean)).size,
@@ -1620,6 +1632,29 @@ function Landing() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
+      {view !== "wide" ? (
+        <div className="sm:hidden">
+          <MobileHome
+            city={city}
+            setCity={setCity}
+            category={category}
+            setCategory={setCategory}
+            pincode={pincode}
+            setPincode={setPincode}
+            onSearch={handleSearch}
+            openDiscover={openDiscover}
+            creatorTarget={creatorTarget}
+            hasProfile={!!myCreator}
+            creators={activeCreators}
+            categories={POPULAR_CATEGORIES}
+            categoryIcons={CATEGORY_ICONS}
+            faq={FAQ_ITEMS}
+          />
+        </div>
+      ) : null}
+
+      {view !== "phone" ? (
+        <div className="hidden sm:block">
       {/* 1. HERO: one headline, one search */}
       <HeroStage
         floaters={HERO_FLOATERS}
@@ -1766,6 +1801,8 @@ function Landing() {
       {/* 7. FAQ */}
       <FaqSection />
 
+        </div>
+      ) : null}
     </div>
   );
 }

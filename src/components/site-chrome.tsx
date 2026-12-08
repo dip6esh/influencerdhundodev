@@ -12,6 +12,7 @@ import {
   Mail,
   ChevronDown,
   House,
+  Search,
 } from "lucide-react";
 import { CameraSolidIcon, StoreSolidIcon } from "@/components/icons";
 import { IndiaFlag } from "@/components/ui-kit";
@@ -124,10 +125,18 @@ export function SiteHeader() {
         ref={headerRef}
         data-scrolled="false"
         data-hidden="false"
-        className="vt-header group/header sticky top-0 z-30 pt-5 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[hidden=true]:-translate-y-[130%]"
+        className={`vt-header group/header sticky top-0 z-30 pt-5 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[hidden=true]:-translate-y-[130%] ${
+          isLandingPage
+            ? "max-sm:pt-2 max-sm:data-[scrolled=true]:bg-background/90 max-sm:data-[scrolled=true]:backdrop-blur-lg"
+            : ""
+        }`}
       >
         <div className="page-container">
-        <div className="flex h-16 items-center justify-between rounded-full bg-card px-4 shadow-card ring-1 ring-border transition-shadow duration-300 group-data-[scrolled=true]/header:shadow-pop sm:px-6">
+        <div
+          className={`flex h-16 items-center justify-between rounded-full bg-card px-4 shadow-card ring-1 ring-border transition-shadow duration-300 group-data-[scrolled=true]/header:shadow-pop sm:px-6 ${
+            isLandingPage ? "max-sm:h-14 max-sm:bg-transparent max-sm:px-0 max-sm:shadow-none max-sm:ring-0 max-sm:group-data-[scrolled=true]/header:shadow-none" : ""
+          }`}
+        >
           <div className="flex items-center gap-3">
             {/* LOGO */}
             <Link to="/" className="flex items-center gap-2" onClick={handleLogoClick}>
@@ -439,47 +448,41 @@ export function SiteHeader() {
         </div>
       </aside>
 
-      {/* ── MOBILE TAB BAR (home page, phones only): the app-style way around ── */}
+      {/* ── MOBILE TAB BAR (home page, phones only): docked to the bottom like an app ── */}
       {isLandingPage ? (
         <nav
           aria-label="Quick navigation"
-          className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 sm:hidden transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-            menuOpen ? "pointer-events-none translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+          className={`fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl sm:hidden transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+            menuOpen ? "translate-y-full" : "translate-y-0"
           }`}
         >
-          <ul className="grid h-16 grid-cols-4 items-center rounded-full bg-card/90 px-2 shadow-pop ring-1 ring-border backdrop-blur-xl">
+          <ul className="grid grid-cols-4">
             <li>
               <Link
                 to="/"
                 onClick={handleLogoClick}
                 aria-current="page"
-                className="flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold text-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-saffrondeep active:scale-90 transition-transform"
               >
-                <span className="flex h-8 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <House className="size-5" />
-                </span>
+                <House className="size-6" />
                 Home
               </Link>
             </li>
             <li>
               <Link
                 to="/discover"
-                className="flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
               >
-                <span className="flex h-8 w-14 items-center justify-center">
-                  <Compass className="size-5" />
-                </span>
-                Find
+                <Search className="size-6" />
+                Search
               </Link>
             </li>
             <li>
               <Link
                 to="/pricing"
-                className="flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
               >
-                <span className="flex h-8 w-14 items-center justify-center">
-                  <Gift className="size-5" />
-                </span>
+                <Gift className="size-6" />
                 Pricing
               </Link>
             </li>
@@ -487,12 +490,10 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="mx-auto flex w-full cursor-pointer flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
               >
-                <span className="flex h-8 w-14 items-center justify-center">
-                  <User className="size-5" />
-                </span>
-                {isLoggedIn ? "Account" : "Sign in"}
+                <User className="size-6" />
+                {isLoggedIn ? "Profile" : "Sign in"}
               </button>
             </li>
           </ul>
