@@ -570,3 +570,16 @@ html.lenis body {
     transition: none;
   }
 }
+
+
+/* App-like touch feel: no grey tap flash, no double-tap-zoom delay on controls. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button,
+[role="button"],
+label,
+summary {
+  touch-action: manipulation;
+}

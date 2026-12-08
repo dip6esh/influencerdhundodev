@@ -11,6 +11,7 @@ import {
   Gift,
   Mail,
   ChevronDown,
+  House,
 } from "lucide-react";
 import { CameraSolidIcon, StoreSolidIcon } from "@/components/icons";
 import { IndiaFlag } from "@/components/ui-kit";
@@ -437,6 +438,66 @@ export function SiteHeader() {
           Influencer Dhundo — a directory, not an agency.
         </div>
       </aside>
+
+      {/* ── MOBILE TAB BAR (home page, phones only): the app-style way around ── */}
+      {isLandingPage ? (
+        <nav
+          aria-label="Quick navigation"
+          className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 sm:hidden transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+            menuOpen ? "pointer-events-none translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+          }`}
+        >
+          <ul className="grid h-16 grid-cols-4 items-center rounded-full bg-card/90 px-2 shadow-pop ring-1 ring-border backdrop-blur-xl">
+            <li>
+              <Link
+                to="/"
+                onClick={handleLogoClick}
+                aria-current="page"
+                className="flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold text-foreground active:scale-90 transition-transform"
+              >
+                <span className="flex h-8 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <House className="size-5" />
+                </span>
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/discover"
+                className="flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+              >
+                <span className="flex h-8 w-14 items-center justify-center">
+                  <Compass className="size-5" />
+                </span>
+                Find
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/pricing"
+                className="flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+              >
+                <span className="flex h-8 w-14 items-center justify-center">
+                  <Gift className="size-5" />
+                </span>
+                Pricing
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(true)}
+                className="mx-auto flex w-full cursor-pointer flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+              >
+                <span className="flex h-8 w-14 items-center justify-center">
+                  <User className="size-5" />
+                </span>
+                {isLoggedIn ? "Account" : "Sign in"}
+              </button>
+            </li>
+          </ul>
+        </nav>
+      ) : null}
     </>
   );
 }
@@ -457,11 +518,15 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="rounded-t-[2rem] bg-foreground text-background md:rounded-t-[3rem]">
+    <footer
+      className={`rounded-t-[2rem] bg-foreground text-background md:rounded-t-[3rem] ${
+        isLandingPage ? "pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0" : ""
+      }`}
+    >
       <div className="page-container py-16 md:py-24">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-5 lg:gap-12">
           {/* Brand & Description */}
-          <div className="space-y-5 sm:col-span-2">
+          <div className="col-span-2 space-y-5">
             <Link to="/" className="inline-flex items-center gap-3.5" onClick={handleLogoClick}>
               <img
                 src="/logo.png"
@@ -571,7 +636,7 @@ export function SiteFooter() {
           </div>
 
           {/* Legal & Trust */}
-          <div className="space-y-5">
+          <div className="col-span-2 space-y-5 sm:col-span-1">
             <p className="font-display text-base font-semibold text-background md:text-lg">
               Company &amp; Legal
             </p>

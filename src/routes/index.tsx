@@ -1164,7 +1164,7 @@ function StepsStatic() {
 /** Same pill as "How it works", for the other section titles. */
 function PillTitle({ children, as: Tag = "h2" }: { children: string; as?: "h2" | "h3" }) {
   return (
-    <Tag className="inline-flex max-w-full items-center rounded-full bg-card px-6 py-2.5 font-display text-2xl leading-none font-semibold shadow-card ring-1 ring-border md:px-8 md:py-3.5 md:text-4xl">
+    <Tag className="inline-flex max-w-full items-center rounded-full bg-card px-5 py-2.5 font-display text-xl leading-none font-semibold shadow-card ring-1 ring-border sm:px-6 sm:text-2xl md:px-8 md:py-3.5 md:text-4xl">
       {children}
       <span className="text-primary">.</span>
     </Tag>
@@ -1275,7 +1275,7 @@ function BrowseSection({
   const catRows = [POPULAR_CATEGORIES.slice(0, catHalf), POPULAR_CATEGORIES.slice(catHalf)];
   return (
     <section className="overflow-x-clip">
-      <div className="page-container pb-24 md:pb-40">
+      <div className="page-container pb-16 md:pb-40">
         <Reveal y={16} className="flex justify-end">
           <PillTitle>Browse by category</PillTitle>
         </Reveal>
@@ -1308,7 +1308,7 @@ function BrowseSection({
           ))}
         </div>
 
-        <Reveal y={16} className="mt-20 flex justify-start md:mt-28">
+        <Reveal y={16} className="mt-14 flex justify-start md:mt-28">
           <PillTitle as="h3">Or by city</PillTitle>
         </Reveal>
 
@@ -1354,7 +1354,7 @@ function FaqSection() {
 
   return (
     <section>
-      <div className="page-container py-24 md:py-40">
+      <div className="page-container py-16 md:py-40">
         <Reveal y={16}>
           <PillTitle>Frequently asked questions</PillTitle>
         </Reveal>
@@ -1685,7 +1685,7 @@ function Landing() {
             </div>
             <button
               type="submit"
-              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground sm:w-auto sm:shrink-0"
+              className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground transition-transform active:scale-[0.97] sm:w-auto sm:shrink-0"
             >
               <Search className="size-4" />
               Search creators
@@ -1740,8 +1740,8 @@ function Landing() {
       {/* 3. PHILOSOPHY: the dark moment, after the handshake. The top margin is a touch bigger
           than the gap between the other sections (7rem / 11rem vs 6rem / 10rem): the black block
           is heavy and the handshake is the big moment, so the hands get extra room. */}
-      <section className="mt-28 bg-foreground text-background md:mt-44">
-        <div className="page-container py-24 text-center md:py-40">
+      <section className="mt-20 bg-foreground text-background md:mt-44">
+        <div className="page-container py-20 text-center md:py-40">
           <blockquote className="mx-auto max-w-[20ch] font-display text-4xl leading-[1.08] font-semibold text-balance md:text-6xl xl:text-7xl">
             <ScrubWords words={QUOTE_WORDS} />
           </blockquote>
@@ -1749,7 +1749,7 @@ function Landing() {
       </section>
 
       {/* 4-6. One rhythm: same gap between sections, same title treatment inside each */}
-      <div className="space-y-24 pt-24 pb-24 md:space-y-40 md:pt-40 md:pb-40">
+      <div className="space-y-16 pt-16 pb-16 md:space-y-40 md:pt-40 md:pb-40">
         {/* 4. HOW IT WORKS */}
         <section className="page-container">
           <StorySteps />
