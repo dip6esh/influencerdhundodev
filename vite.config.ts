@@ -19,14 +19,8 @@ export default defineConfig({
   resolve: {
     dedupe: ["react", "react-dom", "@tanstack/react-router", "@tanstack/react-start"],
   },
-  server: {
-    // Allow sharing the dev server through tunnels (localtunnel / cloudflared).
-    allowedHosts: [".loca.lt", ".trycloudflare.com"],
-  },
   preview: {
     port: 8080,
     host: "localhost",
-    // Allow sharing the built preview through tunnels (localtunnel / cloudflared).
-    allowedHosts: [".loca.lt", ".trycloudflare.com"],
   },
 });

@@ -26,6 +26,7 @@ import {
 } from "@/lib/directory-data";
 import { cn } from "@/lib/utils";
 import {
+  ArrowDown,
   ArrowRight,
   BadgeCheck,
   Camera,
@@ -976,7 +977,7 @@ function StorySteps() {
   useScrollFrame(() => {
     const el = outer.current;
     const st = stage.current;
-    if (!el || !st || prefersReducedMotion()) return;
+    if (!el || !st || prefersReducedMotion() || !el.offsetHeight) return;
     const total = Math.max(1, el.offsetHeight - st.offsetHeight);
     const p = (STICKY_TOP - el.getBoundingClientRect().top) / total;
     targetU.current = Math.min(N, Math.max(-1, p * N));
@@ -1019,6 +1020,10 @@ function StorySteps() {
 
   return (
     <>
+      {/* Phones get their own layout (StepsMobile): the pinned story needs room to breathe. */}
+      <StepsMobile />
+
+      <div className="hidden md:block">
       <div ref={outer} className="relative motion-reduce:hidden">
         <div ref={stage} className="sticky" style={{ top: STICKY_TOP }}>
           <div
@@ -1115,9 +1120,69 @@ function StorySteps() {
         {/* The scroll distance the story plays over */}
         <div aria-hidden="true" style={{ height: `${N * STEP_SCROLL_VH}vh` }} />
       </div>
+      </div>
 
       <StepsStatic />
     </>
+  );
+}
+
+/**
+ * Phone layout (below md). The pinned, side-by-side story does not fit a narrow screen: the card
+ * would have to shrink to a thumbnail. Here each step is its own short chapter instead: icon and
+ * big title first, then the card at full size, which plays its animation as it scrolls into view.
+ * A dashed connector with an arrow leads the eye down to the next step.
+ */
+function MobileStep({ step, last }: { step: (typeof STORY_STEPS)[number]; last: boolean }) {
+  const Icon = step.icon;
+  const card = useScrollVars<HTMLDivElement>(0.88, 0.5);
+  return (
+    <li>
+      <Reveal>
+        <div className="flex items-center gap-3">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-pop">
+            <Icon className="size-7" />
+          </span>
+          <span className="rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold tabular-nums text-foreground">
+            Step {step.n} of {String(STORY_STEPS.length).padStart(2, "0")}
+          </span>
+        </div>
+        <h3 className="mt-5 font-display text-6xl leading-none font-semibold">
+          {step.title}
+          <span className="text-primary">.</span>
+        </h3>
+        <p className="mt-3 max-w-[26ch] text-lg text-muted-foreground">{step.line}</p>
+      </Reveal>
+
+      {/* Side padding leaves room for the floating icons that overhang the card's corners */}
+      <div ref={card} className="mt-12 px-2">
+        {step.mock}
+      </div>
+
+      {!last && (
+        <div className="mt-10 flex flex-col items-center" aria-hidden="true">
+          <span className="h-10 border-l-2 border-dashed border-primary/60" />
+          <span className="flex size-9 items-center justify-center rounded-full bg-card text-foreground shadow-card ring-1 ring-border">
+            <ArrowDown className="size-4" />
+          </span>
+        </div>
+      )}
+    </li>
+  );
+}
+
+function StepsMobile() {
+  return (
+    <div className="md:hidden">
+      <div className="text-foreground motion-reduce:hidden">
+        <StoryTitle />
+        <ol className="mt-10 space-y-8">
+          {STORY_STEPS.map((step, i) => (
+            <MobileStep key={step.n} step={step} last={i === STORY_STEPS.length - 1} />
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 
