@@ -185,33 +185,30 @@ export function MobileHome({
   return (
     <div className="pb-10 text-foreground">
       {/* ── Hero + search ─────────────────────────────────────────── */}
-      <section
-        className={cn(
-          "relative -mt-16 overflow-x-clip px-5 pt-[5rem] pb-5",
-          "bg-gradient-to-b from-[color-mix(in_oklab,var(--saffron)_20%,var(--background))] via-[color-mix(in_oklab,var(--saffron)_8%,var(--background))] to-background",
-        )}
-      >
-        <div className="relative min-h-[10.75rem]">
-          <img
-            src="/images/hero/hero-1-creator.webp"
-            alt=""
-            width={560}
-            height={700}
-            fetchPriority="high"
-            className="absolute -top-2 -right-5 h-[11.5rem] w-[9.25rem] rounded-bl-[2.25rem] object-cover [mask-image:linear-gradient(to_right,transparent,black_40%)]"
-          />
-          <h1 className="relative max-w-[12.5ch] font-display text-[2.1rem] leading-[1.04] font-semibold">
-            Where businesses find relevant influencers.
-          </h1>
-          <p className="relative mt-3 max-w-[22ch] text-[0.8rem] leading-snug text-muted-foreground">
-            Connect directly. Start collaborating.
-          </p>
-        </div>
+      <section className="px-4 pt-1">
+        {/* The brand box: headline and search live together inside it. No overflow clipping on
+            the box itself, so the dropdown menus can open past its edge. */}
+        <div className="relative rounded-[2rem] bg-gradient-to-br from-saffron via-saffronhover to-[color-mix(in_oklab,var(--saffron)_62%,black)] px-4 pt-7 pb-4 shadow-pop">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]">
+            <div className="absolute -top-24 -left-20 size-64 rounded-full bg-white/20 blur-3xl" />
+            <div className="absolute -right-24 bottom-10 size-64 rounded-full bg-black/15 blur-3xl" />
+          </div>
+
+          <div className="relative px-1">
+            <h1 className="font-display text-[clamp(1.7rem,8.4vw,2.2rem)] leading-[1.05] font-semibold text-white">
+              <span className="block">Where businesses</span>
+              <span className="block">find relevant</span>
+              <span className="block">influencers.</span>
+            </h1>
+            <p className="mt-3 text-sm leading-snug font-medium text-white/90">
+              Connect directly. Start collaborating.
+            </p>
+          </div>
 
         <form
           onSubmit={onSearch}
           aria-label="Search creators"
-          className="relative z-20 mt-5 rounded-3xl bg-card p-3 shadow-pop ring-1 ring-border"
+          className="relative z-20 mt-5 rounded-3xl bg-card p-3 shadow-card"
         >
           <div className="grid grid-cols-2 gap-1 rounded-full bg-secondary p-1 text-sm font-semibold">
             <span className="rounded-full bg-primary py-2.5 text-center text-primary-foreground shadow-card">
@@ -279,6 +276,7 @@ export function MobileHome({
             Search creators
           </button>
         </form>
+        </div>
       </section>
 
       <div className="space-y-9 px-5 pt-2">
