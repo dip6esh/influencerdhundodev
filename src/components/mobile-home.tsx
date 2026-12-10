@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BadgeCheck,
-  Handshake,
+  Hash,
   Headset,
   LayoutGrid,
   MapPin,
@@ -226,11 +226,10 @@ export function MobileHome({
             <Row icon={MapPin}>
               <DropdownSelect
                 variant="pill"
-                label="Location"
                 value={city}
                 onChange={setCity}
-                placeholder="Any city"
-                className="min-h-[3.5rem] rounded-none px-0"
+                placeholder="City"
+                className="min-h-[3.25rem] rounded-none px-0"
                 options={[{ label: "Any city", value: "" }, ...CITIES.map((c) => ({ label: c, value: c }))]}
                 searchable
                 searchPlaceholder="Search city"
@@ -239,20 +238,18 @@ export function MobileHome({
             <Row icon={LayoutGrid}>
               <DropdownSelect
                 variant="pill"
-                label="Category"
                 value={category}
                 onChange={setCategory}
-                placeholder="Any category"
-                className="min-h-[3.5rem] rounded-none px-0"
+                placeholder="Category"
+                className="min-h-[3.25rem] rounded-none px-0"
                 options={[
                   { label: "Any category", value: "" },
                   ...CATEGORIES.map((c) => ({ label: c, value: c })),
                 ]}
               />
             </Row>
-            <Row icon={MapPin}>
-              <label className="flex min-h-[3.5rem] cursor-text flex-col justify-center">
-                <span className="text-xs font-semibold text-foreground">Pincode</span>
+            <Row icon={Hash}>
+              <label className="flex min-h-[3.25rem] cursor-text items-center">
                 <input
                   type="text"
                   inputMode="numeric"
@@ -260,7 +257,7 @@ export function MobileHome({
                   maxLength={6}
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  placeholder="Any pincode"
+                  placeholder="Pincode"
                   aria-label="Pincode"
                   className="w-full min-w-0 bg-transparent text-base font-medium tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground"
                 />
@@ -279,10 +276,12 @@ export function MobileHome({
         </div>
       </section>
 
-      <div className="space-y-9 px-5 pt-2">
-        {/* ── Categories rail ─────────────────────────────────────── */}
+      <div className="space-y-9 px-5 pt-6">
+        {/* ── Category pills ──────────────────────────────────────── */}
         <section>
-          <SectionHead title="Explore categories" href="/discover" />
+          <p className="mb-3 text-center text-xs font-medium text-muted-foreground">
+            Or explore by category
+          </p>
           <Rail>
             {categories.map((c) => {
               const Icon = categoryIcons[c] ?? Sparkles;
@@ -292,11 +291,9 @@ export function MobileHome({
                   to="/discover"
                   hash="results"
                   onClick={() => openDiscover({ category: c })}
-                  className="flex w-[5.25rem] shrink-0 snap-start flex-col items-center gap-2 rounded-2xl bg-card px-2 py-3.5 text-xs font-semibold shadow-card ring-1 ring-border transition-transform active:scale-95"
+                  className="inline-flex h-10 shrink-0 snap-start items-center gap-2 rounded-full bg-card px-4 text-sm font-semibold shadow-card ring-1 ring-border transition-colors active:bg-primary active:text-primary-foreground"
                 >
-                  <span className={cn("flex size-11 items-center justify-center rounded-full text-saffrondeep", PEACH)}>
-                    <Icon className="size-5" />
-                  </span>
+                  <Icon className="size-4 text-saffrondeep" aria-hidden="true" />
                   {c}
                 </Link>
               );
@@ -304,10 +301,34 @@ export function MobileHome({
           </Rail>
         </section>
 
+        {/* ── The core message ────────────────────────────────────── */}
+        <section className="text-center">
+          <h2 className="font-display text-[clamp(1.9rem,9.2vw,2.5rem)] leading-[1.06] font-semibold">
+            <span className="block">
+              No agency<Dot />
+            </span>
+            <span className="block">
+              No commission<Dot />
+            </span>
+            <span className="block">
+              No middlemen<Dot />
+            </span>
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground">Keep 100% of the deal.</p>
+          <img
+            src="/images/handshake/m/hs-027.webp"
+            alt="Two people shaking hands"
+            width={720}
+            height={296}
+            loading="lazy"
+            className="mt-5 -mx-5 h-auto w-[calc(100%+2.5rem)] max-w-none"
+          />
+        </section>
+
         {/* ── The promise ─────────────────────────────────────────── */}
-        <section className="flex items-center gap-4 rounded-3xl bg-foreground p-5 text-background">
-          <Users className="size-11 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
-          <p className="font-display text-xl leading-snug font-semibold">
+        <section className="flex items-center gap-4 rounded-3xl bg-foreground px-5 py-6 text-background">
+          <Users className="size-12 shrink-0 text-background" strokeWidth={1.5} aria-hidden="true" />
+          <p className="font-display text-[1.4rem] leading-[1.15] font-semibold">
             We don't decide who should work together. You do.
           </p>
         </section>
@@ -315,23 +336,30 @@ export function MobileHome({
         {/* ── How it works ────────────────────────────────────────── */}
         <section>
           <SectionHead title="How it works" />
-          <ol className="grid grid-cols-3 gap-2.5">
+          <ol>
             {STEPS.map(({ title, line, icon: Icon }, i) => (
-              <li
-                key={title}
-                className="flex flex-col items-center rounded-2xl bg-card px-2.5 py-4 text-center shadow-card ring-1 ring-border"
-              >
-                <span className={cn("flex size-12 items-center justify-center rounded-full text-saffrondeep", PEACH)}>
-                  <Icon className="size-5" />
+              <li key={title} className={cn("relative flex items-start gap-4", i < STEPS.length - 1 && "pb-9")}>
+                {i < STEPS.length - 1 ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-[3.75rem] bottom-0.5 left-[1.7rem] border-l-2 border-dotted border-primary/45"
+                  />
+                ) : null}
+                <span
+                  className={cn(
+                    "flex size-14 shrink-0 items-center justify-center rounded-2xl text-primary shadow-card ring-1 ring-primary/25",
+                    PEACH,
+                  )}
+                >
+                  <Icon className="size-6" />
                 </span>
-                <span className="mt-1.5 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase tabular-nums">
-                  Step {i + 1}
-                </span>
-                <span className="font-display text-base leading-tight font-semibold">
-                  {title}
-                  <Dot />
-                </span>
-                <span className="mt-1 text-[11px] leading-snug text-muted-foreground">{line}</span>
+                <div className="pt-0.5">
+                  <h3 className="font-display text-xl leading-tight font-semibold">
+                    {i + 1}. {title}
+                    <Dot />
+                  </h3>
+                  <p className="mt-1 text-sm leading-snug text-muted-foreground">{line}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -348,17 +376,6 @@ export function MobileHome({
             </Rail>
           </section>
         ) : null}
-
-        {/* ── No agency ───────────────────────────────────────────── */}
-        <section className={cn("flex items-center gap-4 rounded-3xl p-5", PEACH)}>
-          <Handshake className="size-11 shrink-0 text-saffrondeep" strokeWidth={1.5} aria-hidden="true" />
-          <div>
-            <p className="font-display text-lg leading-snug font-semibold">
-              No agency. No commission. No middlemen.
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Keep 100% of the deal.</p>
-          </div>
-        </section>
 
         {/* ── Message directly (illustration) ─────────────────────── */}
         <section>
