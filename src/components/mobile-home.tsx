@@ -3,14 +3,35 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BadgeCheck,
+  Baby,
+  Building2,
+  CalendarDays,
+  Camera,
+  Car,
+  Clapperboard,
+  Dumbbell,
+  Ellipsis,
+  Gamepad2,
+  Gem,
+  GraduationCap,
   Hash,
   Headset,
+  Heart,
+  Laugh,
   LayoutGrid,
   MapPin,
   MessageCircle,
+  Music,
+  Plane,
   Plus,
   Search,
+  Shirt,
+  Smartphone,
+  Sofa,
   Sparkles,
+  Tag,
+  UtensilsCrossed,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { DropdownSelect } from "@/components/ui-kit";
@@ -54,6 +75,32 @@ const DISPLAY = "font-display text-[clamp(2.1rem,10.4vw,2.6rem)] leading-[1.02] 
 const TITLE = "font-display text-[2rem] leading-[1.1] tracking-[-0.015em] font-semibold";
 const HEADING = "font-display text-2xl leading-snug font-semibold";
 
+/** One icon for every category in CATEGORIES, so the phone home can list them all. */
+const ALL_CATEGORY_ICONS: Record<string, LucideIcon> = {
+  Food: UtensilsCrossed,
+  Fashion: Shirt,
+  Beauty: Sparkles,
+  Fitness: Dumbbell,
+  Lifestyle: Tag,
+  Travel: Plane,
+  Technology: Smartphone,
+  Finance: Wallet,
+  Education: GraduationCap,
+  Parenting: Baby,
+  Couple: Heart,
+  Gaming: Gamepad2,
+  Automobile: Car,
+  Wedding: Gem,
+  Photography: Camera,
+  "Real Estate": Building2,
+  "Home & Interior": Sofa,
+  Entertainment: Clapperboard,
+  Comedy: Laugh,
+  Music: Music,
+  Events: CalendarDays,
+  Other: Ellipsis,
+};
+
 const PEACH = "bg-[color-mix(in_oklab,var(--saffron)_13%,var(--background))]";
 
 const STEPS: { title: string; line: string; icon: LucideIcon }[] = [
@@ -96,14 +143,6 @@ function Row({ icon: Icon, children }: { icon: LucideIcon; children: React.React
   );
 }
 
-function Rail({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 -mb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {children}
-    </div>
-  );
-}
-
 export function MobileHome({
   city,
   setCity,
@@ -115,8 +154,6 @@ export function MobileHome({
   openDiscover,
   creatorTarget,
   hasProfile,
-  categories,
-  categoryIcons,
   faq,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -230,23 +267,23 @@ export function MobileHome({
           <p className="mb-6 text-center text-sm font-medium text-muted-foreground">
             Or explore by category
           </p>
-          <Rail>
-            {categories.map((c) => {
-              const Icon = categoryIcons[c] ?? Sparkles;
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {CATEGORIES.map((c) => {
+              const Icon = ALL_CATEGORY_ICONS[c] ?? Sparkles;
               return (
                 <Link
                   key={c}
                   to="/discover"
                   hash="results"
                   onClick={() => openDiscover({ category: c })}
-                  className="inline-flex h-11 shrink-0 snap-start items-center gap-2 rounded-full bg-card px-5 text-sm font-semibold shadow-card ring-1 ring-border transition-colors active:bg-primary active:text-primary-foreground"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-5 text-sm font-semibold shadow-card ring-1 ring-border transition-colors active:bg-primary active:text-primary-foreground"
                 >
-                  <Icon className="size-4 text-saffrondeep" aria-hidden="true" />
+                  <Icon className="size-4" aria-hidden="true" />
                   {c}
                 </Link>
               );
             })}
-          </Rail>
+          </div>
         </section>
 
         {/* ── The core message ────────────────────────────────────── */}
