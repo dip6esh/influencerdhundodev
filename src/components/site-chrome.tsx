@@ -54,7 +54,6 @@ export function SiteHeader() {
     loginTimer.current = setTimeout(() => setLoginOpen(false), 160);
   };
   const headerRef = useRef<HTMLElement>(null);
-  const lastY = useRef(0);
   const routerState = useRouterState();
   const isLandingPage = routerState.location.pathname === "/";
 
@@ -94,17 +93,11 @@ export function SiteHeader() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  // Header glides away while reading downward and returns the moment you scroll up.
+  // The header always stays put. It only gets its shadow / background once you scroll.
   useScrollFrame((y) => {
     const el = headerRef.current;
     if (!el) return;
     el.dataset.scrolled = y > 12 ? "true" : "false";
-    const dy = y - lastY.current;
-    const pinned =
-      y < 240 || dy < -4 || document.body.style.overflow === "hidden" || el.contains(document.activeElement);
-    if (pinned) el.dataset.hidden = "false";
-    else if (dy > 6) el.dataset.hidden = "true";
-    if (Math.abs(dy) > 3) lastY.current = y;
   });
 
   const handleLogoClick = (e: React.MouseEvent) => {
@@ -125,7 +118,7 @@ export function SiteHeader() {
         ref={headerRef}
         data-scrolled="false"
         data-hidden="false"
-        className={`vt-header group/header sticky top-0 z-30 pt-5 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] data-[hidden=true]:-translate-y-[130%] ${
+        className={`vt-header group/header sticky top-0 z-30 pt-5 ${
           isLandingPage
             ? "max-sm:pt-2 max-sm:data-[scrolled=true]:bg-background/90 max-sm:data-[scrolled=true]:backdrop-blur-lg"
             : ""
