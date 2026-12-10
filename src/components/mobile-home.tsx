@@ -308,7 +308,7 @@ export function MobileHome({
         </section>
 
         {/* ── Big things start local: the desktop band, scaled for phones ── */}
-        <section className="relative isolate -mx-5 -my-6 overflow-hidden bg-gradient-to-b from-background via-secondary to-background">
+        <section className="relative isolate -mx-5 -mt-6 mb-[4.5rem] overflow-hidden bg-gradient-to-b from-background via-secondary to-background">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="hero-dots cta-dots absolute inset-0" />
           </div>
