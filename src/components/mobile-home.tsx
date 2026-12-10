@@ -41,6 +41,19 @@ type Props = {
   faq: { q: string; a: string }[];
 };
 
+/*
+ * Type scale (phones). Every text on this screen is one of these, nothing in between:
+ *   display  ~33px   the two big statements (hero, core message)
+ *   title    24px    section titles
+ *   heading  20px    card headings and step titles
+ *   body     16px    questions, fields, the main button
+ *   small    14px    descriptions, pills, paired buttons, labels
+ *   caption  12px    tab bar and fine print (outside this file)
+ */
+const DISPLAY = "font-display text-[clamp(1.7rem,8.4vw,2.2rem)] leading-[1.05] font-semibold";
+const TITLE = "font-display text-2xl leading-tight font-semibold";
+const HEADING = "font-display text-xl leading-snug font-semibold";
+
 const PEACH = "bg-[color-mix(in_oklab,var(--saffron)_13%,var(--background))]";
 
 const STEPS: { title: string; line: string; icon: LucideIcon }[] = [
@@ -56,7 +69,7 @@ function Dot() {
 function SectionHead({ title, href, hash }: { title: string; href?: "/discover"; hash?: string }) {
   return (
     <div className="mb-3.5 flex items-baseline justify-between gap-3">
-      <h2 className="font-display text-[1.35rem] leading-tight font-semibold">
+      <h2 className={TITLE}>
         {title}
         <Dot />
       </h2>
@@ -123,7 +136,7 @@ export function MobileHome({
           </div>
 
           <div className="relative px-1">
-            <h1 className="font-display text-[clamp(1.7rem,8.4vw,2.2rem)] leading-[1.05] font-semibold text-white">
+            <h1 className={cn(DISPLAY, "text-white")}>
               <span className="block">Where businesses</span>
               <span className="block">find relevant</span>
               <span className="block">influencers.</span>
@@ -213,7 +226,7 @@ export function MobileHome({
       <div className="space-y-9 px-5 pt-6">
         {/* ── Category pills ──────────────────────────────────────── */}
         <section>
-          <p className="mb-3 text-center text-xs font-medium text-muted-foreground">
+          <p className="mb-3 text-center text-sm font-medium text-muted-foreground">
             Or explore by category
           </p>
           <Rail>
@@ -237,7 +250,7 @@ export function MobileHome({
 
         {/* ── The core message ────────────────────────────────────── */}
         <section className="text-center">
-          <h2 className="font-display text-[clamp(1.9rem,9.2vw,2.5rem)] leading-[1.06] font-semibold">
+          <h2 className={DISPLAY}>
             <span className="block">
               No agency<Dot />
             </span>
@@ -262,7 +275,7 @@ export function MobileHome({
         {/* ── The promise ─────────────────────────────────────────── */}
         <section className="flex items-center gap-4 rounded-3xl bg-foreground px-5 py-6 text-background">
           <Users className="size-12 shrink-0 text-background" strokeWidth={1.5} aria-hidden="true" />
-          <p className="font-display text-[1.4rem] leading-[1.15] font-semibold">
+          <p className={HEADING}>
             We don't decide who should work together. You do.
           </p>
         </section>
@@ -288,7 +301,7 @@ export function MobileHome({
                   <Icon className="size-6" />
                 </span>
                 <div className="pt-0.5">
-                  <h3 className="font-display text-xl leading-tight font-semibold">
+                  <h3 className={HEADING}>
                     {i + 1}. {title}
                     <Dot />
                   </h3>
@@ -303,7 +316,7 @@ export function MobileHome({
         <section className={cn("rounded-3xl p-5", PEACH)}>
           <div className="flex items-center gap-3">
             <MapPin className="size-9 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
-            <h2 className="font-display text-2xl leading-tight font-semibold">
+            <h2 className={TITLE}>
               Big things start local<Dot />
             </h2>
           </div>
@@ -337,7 +350,7 @@ export function MobileHome({
                       onClick={() => setOpenIndex(open ? null : index)}
                       aria-expanded={open}
                       aria-controls={`m-faq-${index}`}
-                      className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-[0.95rem] leading-snug font-semibold"
+                      className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left text-base leading-snug font-semibold"
                     >
                       <span>{item.q}</span>
                       <Plus
@@ -377,7 +390,7 @@ export function MobileHome({
           <div className="flex items-start gap-3.5">
             <Headset className="mt-0.5 size-9 shrink-0 text-saffrondeep" strokeWidth={1.5} aria-hidden="true" />
             <div>
-              <h2 className="font-display text-xl leading-snug font-semibold">
+              <h2 className={HEADING}>
                 Still have questions or need help onboarding?
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">

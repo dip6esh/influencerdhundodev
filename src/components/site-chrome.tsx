@@ -455,7 +455,7 @@ export function SiteHeader() {
                 to="/"
                 onClick={handleLogoClick}
                 aria-current="page"
-                className="flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-saffrondeep active:scale-90 transition-transform"
+                className="flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-saffrondeep active:scale-90 transition-transform"
               >
                 <House className="size-6" />
                 Home
@@ -464,7 +464,7 @@ export function SiteHeader() {
             <li>
               <Link
                 to="/discover"
-                className="flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground active:scale-90 transition-transform"
               >
                 <Search className="size-6" />
                 Search
@@ -473,7 +473,7 @@ export function SiteHeader() {
             <li>
               <Link
                 to="/pricing"
-                className="flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground active:scale-90 transition-transform"
               >
                 <Gift className="size-6" />
                 Pricing
@@ -483,7 +483,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground active:scale-90 transition-transform"
+                className="flex min-h-16 w-full cursor-pointer flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground active:scale-90 transition-transform"
               >
                 <User className="size-6" />
                 {isLoggedIn ? "Profile" : "Sign in"}
