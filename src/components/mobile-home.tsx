@@ -143,6 +143,14 @@ function Row({ icon: Icon, children }: { icon: LucideIcon; children: React.React
   );
 }
 
+function Rail({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="-mx-5 -mb-2 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {children}
+    </div>
+  );
+}
+
 export function MobileHome({
   city,
   setCity,
@@ -267,7 +275,7 @@ export function MobileHome({
           <p className="mb-6 text-center text-sm font-medium text-muted-foreground">
             Or explore by category
           </p>
-          <div className="flex flex-wrap justify-center gap-2.5">
+          <Rail>
             {CATEGORIES.map((c) => {
               const Icon = ALL_CATEGORY_ICONS[c] ?? Sparkles;
               return (
@@ -276,14 +284,14 @@ export function MobileHome({
                   to="/discover"
                   hash="results"
                   onClick={() => openDiscover({ category: c })}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-card px-5 text-sm font-semibold shadow-card ring-1 ring-border transition-colors active:bg-primary active:text-primary-foreground"
+                  className="inline-flex h-11 shrink-0 snap-start items-center gap-2 rounded-full bg-card px-5 text-sm font-semibold shadow-card ring-1 ring-border transition-colors active:bg-primary active:text-primary-foreground"
                 >
                   <Icon className="size-4" aria-hidden="true" />
                   {c}
                 </Link>
               );
             })}
-          </div>
+          </Rail>
         </section>
 
         {/* ── The core message ────────────────────────────────────── */}
