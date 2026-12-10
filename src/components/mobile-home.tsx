@@ -285,27 +285,22 @@ export function MobileHome({
           <SectionHead title="How it works" />
           <ol>
             {STEPS.map(({ title, line, icon: Icon }, i) => (
-              <li key={title} className={cn("relative flex items-start gap-5", i < STEPS.length - 1 && "pb-12")}>
+              <li key={title} className={cn("relative flex items-start gap-4", i < STEPS.length - 1 && "pb-10")}>
                 {i < STEPS.length - 1 ? (
                   <span
                     aria-hidden="true"
-                    className="absolute top-[4.5rem] bottom-1 left-[1.95rem] border-l-2 border-dotted border-primary/45"
+                    className="absolute top-[3.5rem] bottom-1 left-[1.4rem] border-l-2 border-dotted border-primary/50"
                   />
                 ) : null}
-                <span
-                  className={cn(
-                    "flex size-16 shrink-0 items-center justify-center rounded-2xl text-primary shadow-card ring-1 ring-primary/25",
-                    PEACH,
-                  )}
-                >
-                  <Icon className="size-7" />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-card">
+                  <Icon className="size-5" />
                 </span>
-                <div className="pt-1">
+                <div className="min-w-0">
                   <h3 className={HEADING}>
                     {i + 1}. {title}
                     <Dot />
                   </h3>
-                  <p className="mt-1.5 text-base leading-snug text-muted-foreground">{line}</p>
+                  <p className="mt-1 text-sm leading-snug text-muted-foreground">{line}</p>
                 </div>
               </li>
             ))}
