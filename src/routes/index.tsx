@@ -1645,7 +1645,6 @@ function Landing() {
             openDiscover={openDiscover}
             creatorTarget={creatorTarget}
             hasProfile={!!myCreator}
-            creators={activeCreators}
             categories={POPULAR_CATEGORIES}
             categoryIcons={CATEGORY_ICONS}
             faq={FAQ_ITEMS}

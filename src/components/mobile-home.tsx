@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -15,20 +15,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { DropdownSelect } from "@/components/ui-kit";
-import { initialsOf, toneOf } from "@/components/creator-card";
-import {
-  CATEGORIES,
-  CITIES,
-  formatFollowers,
-  formatPrice,
-  getCreatorProfileSlug,
-  type Creator,
-} from "@/lib/directory-data";
+import { CATEGORIES, CITIES } from "@/lib/directory-data";
 import { cn } from "@/lib/utils";
 
 /*
  * Phone home screen (below the sm breakpoint). Laid out like an app: a compact top bar, one
- * search card, horizontal rails for categories and creators, small stacked cards, and a tab bar
+ * search card, a swipeable row of category pills, small stacked cards, and a tab bar
  * at the bottom (the bar itself lives in site-chrome). The desktop home page is untouched.
  * Motion is deliberately left out for now; the sections are plain and static.
  */
@@ -44,7 +36,6 @@ type Props = {
   openDiscover: (next: { city?: string; category?: string; pincode?: string }) => void;
   creatorTarget: string;
   hasProfile: boolean;
-  creators: Creator[];
   categories: string[];
   categoryIcons: Record<string, LucideIcon>;
   faq: { q: string; a: string }[];
@@ -100,60 +91,6 @@ function Rail({ children }: { children: React.ReactNode }) {
   );
 }
 
-function CreatorTile({ creator }: { creator: Creator }) {
-  const [failed, setFailed] = useState(false);
-  const showPhoto = Boolean(creator.photo) && !failed;
-  const barter = creator.collabType === "Barter";
-  const topCat = creator.categories[0];
-  return (
-    <Link
-      to="/creators/$creatorId"
-      params={{ creatorId: getCreatorProfileSlug(creator) }}
-      className="flex w-[17.25rem] shrink-0 snap-start items-center gap-3.5 rounded-3xl bg-card p-4 shadow-card ring-1 ring-border transition-transform active:scale-[0.98]"
-    >
-      <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-secondary ring-1 ring-border">
-        {showPhoto ? (
-          <img
-            src={creator.photo}
-            alt=""
-            loading="lazy"
-            width={112}
-            height={112}
-            onError={() => setFailed(true)}
-            className="size-full object-cover"
-          />
-        ) : (
-          <span
-            className={`flex size-full items-center justify-center font-display text-lg font-semibold text-background/90 ${toneOf(creator.name)}`}
-            aria-hidden="true"
-          >
-            {initialsOf(creator.name)}
-          </span>
-        )}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-display text-base leading-tight font-semibold">
-          {creator.name}
-        </span>
-        <span className="mt-1 block truncate text-xs text-muted-foreground">
-          {[topCat, creator.city].filter(Boolean).join(" · ")}
-        </span>
-        <span className="mt-0.5 block text-xs text-muted-foreground">
-          {formatFollowers(creator.followers)} followers
-        </span>
-      </span>
-      <span className="shrink-0 text-right">
-        <span className="block font-display text-lg leading-tight font-semibold">
-          {barter ? "Barter" : formatPrice(creator.startingPrice)}
-        </span>
-        <span className="block text-[10px] text-muted-foreground">
-          {barter ? "collaboration" : "starting at"}
-        </span>
-      </span>
-    </Link>
-  );
-}
-
 export function MobileHome({
   city,
   setCity,
@@ -165,7 +102,6 @@ export function MobileHome({
   openDiscover,
   creatorTarget,
   hasProfile,
-  creators,
   categories,
   categoryIcons,
   faq,
@@ -173,14 +109,6 @@ export function MobileHome({
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [showAll, setShowAll] = useState(false);
   const visibleFaq = showAll ? faq : faq.slice(0, 4);
-
-  const featured = useMemo(
-    () =>
-      [...creators]
-        .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
-        .slice(0, 6),
-    [creators],
-  );
 
   return (
     <div className="pb-10 text-foreground">
@@ -369,48 +297,6 @@ export function MobileHome({
               </li>
             ))}
           </ol>
-        </section>
-
-        {/* ── Featured creators (real listings, only when there are some) ── */}
-        {featured.length ? (
-          <section>
-            <SectionHead title="Featured creators" href="/discover" />
-            <Rail>
-              {featured.map((c) => (
-                <CreatorTile key={c.id} creator={c} />
-              ))}
-            </Rail>
-          </section>
-        ) : null}
-
-        {/* ── Message directly (illustration) ─────────────────────── */}
-        <section>
-          <SectionHead title="Send a message directly" />
-          <div className="rounded-3xl bg-card p-4 shadow-card ring-1 ring-border" aria-hidden="true">
-            <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
-              <span>Chat</span>
-              <span>Example</span>
-            </div>
-            <div className="space-y-2.5 text-sm font-medium">
-              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-primary-foreground">
-                Hi! Loved your Reels. Free this week?
-              </p>
-              <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-secondary px-4 py-2.5">
-                Yes! Sharing my rates now.
-              </p>
-              <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-primary-foreground">
-                Perfect, let's do it.
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-2.5">
-              <div className="flex-1 rounded-full bg-background px-4 py-2.5 text-sm text-muted-foreground ring-1 ring-border">
-                Message
-              </div>
-              <span className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <ArrowRight className="size-4.5" />
-              </span>
-            </div>
-          </div>
         </section>
 
         {/* ── Big things start local ──────────────────────────────── */}
