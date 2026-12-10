@@ -583,3 +583,16 @@ label,
 summary {
   touch-action: manipulation;
 }
+
+/* Phones: inputs below 16px make iOS zoom the page on focus. Keep them at 16px. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

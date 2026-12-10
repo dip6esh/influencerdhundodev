@@ -85,7 +85,7 @@ function SectionHead({ title, href, hash }: { title: string; href?: "/discover";
 /** A search-card row: a leading icon, then the field. */
 function Row({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-3 px-2">
+    <div className="relative flex items-center gap-3 px-2">
       <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -229,7 +229,10 @@ export function MobileHome({
                 value={city}
                 onChange={setCity}
                 placeholder="City"
+                clearLabel="Any city"
                 className="min-h-[3.25rem] rounded-none px-0"
+                rootClassName="static"
+                menuClassName="min-w-0"
                 options={[{ label: "Any city", value: "" }, ...CITIES.map((c) => ({ label: c, value: c }))]}
                 searchable
                 searchPlaceholder="Search city"
@@ -241,7 +244,10 @@ export function MobileHome({
                 value={category}
                 onChange={setCategory}
                 placeholder="Category"
+                clearLabel="Any category"
                 className="min-h-[3.25rem] rounded-none px-0"
+                rootClassName="static"
+                menuClassName="min-w-0"
                 options={[
                   { label: "Any category", value: "" },
                   ...CATEGORIES.map((c) => ({ label: c, value: c })),

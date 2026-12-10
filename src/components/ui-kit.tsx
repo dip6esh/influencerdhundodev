@@ -129,6 +129,9 @@ export function DropdownSelect<T extends string = string>({
   searchPlaceholder = "Search...",
   variant = "field",
   label,
+  rootClassName,
+  menuClassName,
+  clearLabel,
 }: {
   value: T;
   onChange: (value: T) => void;
@@ -141,6 +144,12 @@ export function DropdownSelect<T extends string = string>({
   variant?: "field" | "pill";
   /** Small caption shown above the value (pill variant only). */
   label?: string;
+  /** Extra classes for the outer wrapper (for example "static" to anchor the menu to a parent). */
+  rootClassName?: string;
+  /** Extra classes for the open menu. */
+  menuClassName?: string;
+  /** Wording of the first row that clears the field (defaults to the placeholder). */
+  clearLabel?: string;
 }) {
   const pill = variant === "pill";
   const [open, setOpen] = useState(false);
@@ -191,7 +200,7 @@ export function DropdownSelect<T extends string = string>({
   const displayLabel = selectedOption ? selectedOption.label : placeholder || "Select...";
 
   return (
-    <div ref={ref} className="relative w-full">
+    <div ref={ref} className={cn("relative w-full", rootClassName)}>
       <button
         type="button"
         onClick={(e) => {
@@ -238,6 +247,7 @@ export function DropdownSelect<T extends string = string>({
         <div data-lenis-prevent className={cn(
             "absolute top-full left-0 z-50 max-h-80 w-full overflow-hidden border border-foreground/10 bg-white shadow-[0_24px_60px_-12px_rgb(0_0_0/0.35),0_4px_12px_rgb(0_0_0/0.08)] animate-in fade-in zoom-in-95 duration-150 flex flex-col",
             pill ? "mt-3 min-w-72 rounded-3xl" : "mt-1.5 rounded-xl",
+            menuClassName,
           )}>
           {isSearchable && (
             <div className="p-2.5 border-b border-border bg-white shrink-0">
@@ -288,7 +298,7 @@ export function DropdownSelect<T extends string = string>({
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
               >
-                <span>{placeholder}</span>
+                <span>{clearLabel ?? placeholder}</span>
                 {value === "" && <Check className="size-4 text-saffrondeep" />}
               </button>
             )}
