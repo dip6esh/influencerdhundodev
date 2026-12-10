@@ -11,7 +11,6 @@ import {
   Plus,
   Search,
   Sparkles,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import { DropdownSelect } from "@/components/ui-kit";
@@ -69,7 +68,7 @@ function Dot() {
 
 function SectionHead({ title, href, hash }: { title: string; href?: "/discover"; hash?: string }) {
   return (
-    <div className="mb-7 flex items-baseline justify-between gap-3">
+    <div className="mb-6 flex items-baseline justify-between gap-3">
       <h2 className={TITLE}>
         {title}
         <Dot />
@@ -99,7 +98,7 @@ function Row({ icon: Icon, children }: { icon: LucideIcon; children: React.React
 
 function Rail({ children }: { children: React.ReactNode }) {
   return (
-    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 -mb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {children}
     </div>
   );
@@ -225,10 +224,10 @@ export function MobileHome({
         </div>
       </section>
 
-      <div className="space-y-24 px-5 pt-14">
+      <div className="space-y-24 px-5 pt-24">
         {/* ── Category pills ──────────────────────────────────────── */}
         <section>
-          <p className="mb-4 text-center text-sm font-medium text-muted-foreground">
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">
             Or explore by category
           </p>
           <Rail>
@@ -270,14 +269,15 @@ export function MobileHome({
             width={720}
             height={296}
             loading="lazy"
-            className="mt-8 -mx-5 h-auto w-[calc(100%+2.5rem)] max-w-none"
+            className="mt-8 -mb-2 -mx-5 h-auto w-[calc(100%+2.5rem)] max-w-none"
           />
         </section>
 
         {/* ── The promise ─────────────────────────────────────────── */}
-        <section className="rounded-[2rem] bg-foreground px-7 py-11 text-background">
-          <Users className="size-12 text-primary" strokeWidth={1.5} aria-hidden="true" />
-          <p className={cn(TITLE, "mt-7")}>We don't decide who should work together. You do.</p>
+        <section className="-mx-5 bg-foreground px-7 py-16 text-center text-background">
+          <p className={cn(TITLE, "mx-auto max-w-[20ch] text-balance")}>
+            We don't decide who should work together. You do.
+          </p>
         </section>
 
         {/* ── How it works ────────────────────────────────────────── */}
@@ -308,11 +308,11 @@ export function MobileHome({
         </section>
 
         {/* ── Big things start local: the desktop band, scaled for phones ── */}
-        <section className="relative isolate -mx-5 overflow-hidden bg-gradient-to-b from-background via-secondary to-background">
+        <section className="relative isolate -mx-5 -my-6 overflow-hidden bg-gradient-to-b from-background via-secondary to-background">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="hero-dots cta-dots absolute inset-0" />
           </div>
-          <div className="px-5 py-24 text-center">
+          <div className="px-5 py-14 text-center">
             <h2 className="mx-auto max-w-[9ch] font-display text-[clamp(2.75rem,14vw,3.5rem)] leading-[0.98] font-semibold tracking-[-0.02em] text-balance">
               Big things start local<Dot />
             </h2>
