@@ -596,7 +596,7 @@ export function SiteFooter() {
   return (
     <footer
       className={`rounded-t-[2rem] bg-foreground text-background md:rounded-t-[3rem] ${
-        hasTabBar ? "pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0" : ""
+        hasTabBar ? "pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-0" : ""
       }`}
     >
       <div className="page-container py-16 md:py-24">

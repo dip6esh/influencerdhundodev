@@ -12,13 +12,16 @@ import {
 import { MobileAbout } from "@/components/mobile-about";
 import { CTA, PILLARS, PILLARS_TITLE, SERVE, STORY } from "@/lib/about-content";
 import { useAppState } from "@/lib/app-state";
+import { CATEGORIES } from "@/lib/directory-data";
 import { cn } from "@/lib/utils";
 import {
   ArrowUpRight,
   Building2,
+  Check,
   CheckCircle2,
   Compass,
   HeartHandshake,
+  IndianRupee,
   Mail,
   MapPin,
   MessageCircle,
@@ -183,11 +186,49 @@ function FloatingTiles({ tiles }: { tiles: Tile[] }) {
 }
 
 const HERO_TILES: Tile[] = [
-  { icon: Building2, className: "top-[26%] left-[7%]", depth: -26, delay: 0 },
-  { icon: User, className: "top-[22%] right-[8%]", depth: 30, delay: 0.8 },
-  { icon: MapPin, className: "bottom-[24%] left-[11%]", depth: 22, delay: 1.6 },
-  { icon: MessageCircle, className: "bottom-[28%] right-[10%]", depth: -24, delay: 2.2 },
+  { icon: Building2, className: "top-[24%] left-[6%]", depth: -26, delay: 0 },
+  { icon: User, className: "top-[22%] right-[7%]", depth: 30, delay: 0.8 },
+  { icon: MapPin, className: "bottom-[30%] left-[4%]", depth: 22, delay: 1.6 },
+  { icon: MessageCircle, className: "bottom-[30%] right-[4%]", depth: -24, delay: 2.2 },
 ];
+
+/** A tag around the hero photo: it enters like the rest, drifts against the cursor and floats on wide screens. */
+function FloatCard({
+  className,
+  depth,
+  delay,
+  float,
+  children,
+}: {
+  className: string;
+  depth: number;
+  delay: number;
+  float: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <Reveal delay={delay} y={32} className={className}>
+      <div
+        style={{
+          transform: `translate3d(calc(var(--px, 0) * ${depth}px), calc(var(--py, 0) * ${depth}px), 0)`,
+          transition: "transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1)",
+        }}
+      >
+        <div
+          className="lg:float-y"
+          style={{ "--float-delay": `${float}s`, "--float-dur": "6s" } as Css}
+        >
+          {children}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+/** Only categories the directory really has. */
+const HERO_CATEGORIES = ["Fashion", "Food", "Travel", "Technology"].filter((c) =>
+  (CATEGORIES as readonly string[]).includes(c),
+);
 
 const CTA_TILES: Tile[] = [
   { icon: Mail, className: "top-[20%] left-[9%]", depth: -24, delay: 0.4 },
@@ -287,7 +328,7 @@ function AboutPage() {
                 />
               </h1>
 
-              <p className="mx-auto mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-display text-2xl leading-tight font-semibold text-foreground md:mt-8 md:gap-x-8 md:text-3xl">
+              <p className="mx-auto mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 font-display text-2xl leading-tight font-semibold text-foreground md:mt-6 md:gap-x-8 md:text-3xl">
                 {["No agency", "No commission", "No middlemen"].map((line, i) => (
                   <Reveal
                     as="span"
@@ -303,7 +344,7 @@ function AboutPage() {
               </p>
 
               <Reveal delay={650} y={20}>
-                <div className="mt-10 flex flex-wrap justify-center gap-3 md:mt-12">
+                <div className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10">
                   <Magnetic>
                     <Link
                       to="/discover"
@@ -324,6 +365,99 @@ function AboutPage() {
                   </Magnetic>
                 </div>
               </Reveal>
+
+              {/* The photo, with tags that say what we actually promise */}
+              <div className="relative mx-auto mt-14 w-full max-w-[46rem] text-left md:mt-16">
+                <Reveal delay={800} y={48}>
+                  <Tilt max={2}>
+                    <div className="overflow-hidden rounded-[2.5rem] shadow-pop ring-1 ring-border">
+                      <img
+                        src="/images/about/team.webp"
+                        alt="Three people smiling together over a laptop"
+                        width={1600}
+                        height={899}
+                        decoding="async"
+                        className="block aspect-[16/9] w-full object-cover"
+                      />
+                    </div>
+                  </Tilt>
+                </Reveal>
+
+                {/* Stacked under the photo on smaller screens; floating around it from lg up */}
+                <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:contents">
+                  <FloatCard
+                    depth={-20}
+                    delay={1000}
+                    float={0}
+                    className="lg:absolute lg:top-10 lg:-left-10 lg:w-52 xl:-left-24 xl:w-60"
+                  >
+                    <div className="relative rounded-[1.75rem] bg-foreground px-6 py-5 text-background shadow-pop">
+                      <p className="font-display text-5xl leading-none font-semibold">0%</p>
+                      <p className="mt-3 max-w-[11ch] text-lg leading-tight font-medium">
+                        Commission on every deal
+                      </p>
+                      <span className="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                        <Check className="size-6" strokeWidth={3} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </FloatCard>
+
+                  <FloatCard
+                    depth={26}
+                    delay={1150}
+                    float={1.4}
+                    className="lg:absolute lg:top-[34%] lg:-right-10 lg:w-52 xl:-right-28 xl:w-60"
+                  >
+                    <div className="rounded-[1.75rem] bg-card px-6 py-5 shadow-card ring-1 ring-border">
+                      <p className="flex items-center gap-2.5 font-display text-4xl leading-none font-semibold">
+                        Direct
+                        <MessageCircle
+                          className="size-7 fill-primary text-primary"
+                          aria-hidden="true"
+                        />
+                      </p>
+                      <p className="mt-3 max-w-[14ch] text-lg leading-tight font-medium">
+                        Call, WhatsApp or email
+                      </p>
+                    </div>
+                  </FloatCard>
+
+                  <FloatCard
+                    depth={18}
+                    delay={1300}
+                    float={2.6}
+                    className="lg:absolute lg:bottom-8 lg:-left-10 lg:w-56 xl:-left-32 xl:w-64"
+                  >
+                    <div className="relative rounded-[1.75rem] bg-card px-6 py-5 shadow-card ring-1 ring-border">
+                      <p className="font-display text-4xl leading-none font-semibold">Upfront</p>
+                      <p className="mt-3 max-w-[13ch] text-lg leading-tight font-medium">
+                        Starting rates on every profile
+                      </p>
+                      <span className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-primary/15 text-primary">
+                        <IndianRupee className="size-5" strokeWidth={2.4} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </FloatCard>
+
+                  <FloatCard
+                    depth={-14}
+                    delay={1450}
+                    float={3.4}
+                    className="sm:col-span-3 sm:justify-self-center lg:absolute lg:-right-6 lg:bottom-4 xl:-right-12"
+                  >
+                    <div className="inline-flex items-center gap-4 rounded-full bg-card px-7 py-3.5 text-lg font-semibold shadow-card ring-1 ring-border">
+                      {HERO_CATEGORIES.map((category, i) => (
+                        <span key={category} className="inline-flex items-center gap-4">
+                          {i > 0 ? (
+                            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                          ) : null}
+                          {category}
+                        </span>
+                      ))}
+                    </div>
+                  </FloatCard>
+                </div>
+              </div>
             </div>
           </section>
 
