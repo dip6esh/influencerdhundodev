@@ -10,6 +10,7 @@ import {
   useScrollVars,
 } from "@/components/motion";
 import { MobileAbout } from "@/components/mobile-about";
+import { PuzzleBackdrop, PuzzleBoard, usePuzzlePhase } from "@/components/puzzle-hero";
 import { CTA, PILLARS, PILLARS_TITLE, SERVE, STORY } from "@/lib/about-content";
 import { useAppState } from "@/lib/app-state";
 import { CATEGORIES } from "@/lib/directory-data";
@@ -185,14 +186,7 @@ function FloatingTiles({ tiles }: { tiles: Tile[] }) {
   );
 }
 
-const HERO_TILES: Tile[] = [
-  { icon: Building2, className: "top-[24%] left-[6%]", depth: -26, delay: 0 },
-  { icon: User, className: "top-[22%] right-[7%]", depth: 30, delay: 0.8 },
-  { icon: MapPin, className: "bottom-[30%] left-[4%]", depth: 22, delay: 1.6 },
-  { icon: MessageCircle, className: "bottom-[30%] right-[4%]", depth: -24, delay: 2.2 },
-];
-
-/** A tag around the hero photo: it enters like the rest, drifts against the cursor and floats on wide screens. */
+/** A tag around the hero puzzle: it enters like the rest, drifts against the cursor and floats on wide screens. */
 function FloatCard({
   className,
   depth,
@@ -282,6 +276,7 @@ function AboutPage() {
     return () => mq.removeEventListener("change", apply);
   }, []);
 
+  const puzzlePhase = usePuzzlePhase();
   const hero = useCursorLit();
   const cta = useCursorLit();
   const ctaVars = useScrollVars<HTMLDivElement>();
@@ -302,18 +297,16 @@ function AboutPage() {
 
       {view !== "phone" ? (
         <div className="hidden sm:block">
-          {/* ── 1. HERO: one big statement, two doors ───────────────────────────────── */}
+          {/* ── 1. HERO: one big statement, a jigsaw that assembles around the business owner, two doors ── */}
           <section
             ref={hero.ref}
+            data-collage={puzzlePhase}
             onPointerMove={hero.onMove}
             onPointerLeave={hero.calm}
-            className="relative isolate -mt-[5.25rem] flex min-h-svh flex-col justify-center overflow-hidden pt-[5.25rem] pb-16"
+            style={{ "--collage-u": "calc(100vw / 1790)" } as Css}
+            className="relative isolate -mt-[5.25rem] flex min-h-svh flex-col justify-center overflow-hidden bg-[#121212] pt-[5.25rem] pb-16 text-white"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-              <div className="hero-dots absolute inset-0" />
-              <div className="hero-dots-spot absolute inset-0" />
-              <FloatingTiles tiles={HERO_TILES} />
-            </div>
+            <PuzzleBackdrop />
 
             <div className="page-container py-10 text-center md:py-14">
               <h1 className="mx-auto font-display text-[clamp(1.75rem,8vw,2.25rem)] leading-[1.04] font-semibold sm:text-4xl md:text-[clamp(3rem,7.2vw,3.75rem)] xl:text-7xl">
@@ -328,7 +321,7 @@ function AboutPage() {
                 />
               </h1>
 
-              <p className="mx-auto mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 font-display text-2xl leading-tight font-semibold text-foreground md:mt-6 md:gap-x-8 md:text-3xl">
+              <p className="mx-auto mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 font-display text-2xl leading-tight font-semibold md:mt-6 md:gap-x-8 md:text-3xl">
                 {["No agency", "No commission", "No middlemen"].map((line, i) => (
                   <Reveal
                     as="span"
@@ -357,7 +350,7 @@ function AboutPage() {
                   <Magnetic>
                     <Link
                       to={creatorTarget}
-                      className="press inline-flex min-h-14 items-center gap-2.5 rounded-full px-9 text-lg font-semibold text-foreground ring-2 ring-foreground hover:bg-foreground hover:text-background"
+                      className="press inline-flex min-h-14 items-center gap-2.5 rounded-full px-9 text-lg font-semibold text-white ring-2 ring-white hover:bg-white hover:text-black"
                     >
                       <User className="size-5" />
                       {myCreator ? "Go to Dashboard" : "Join as a Creator"}
@@ -366,57 +359,54 @@ function AboutPage() {
                 </div>
               </Reveal>
 
-              {/* The photo, with tags that say what we actually promise */}
-              <div className="relative mx-auto mt-14 w-full max-w-[46rem] text-left md:mt-16">
-                <Reveal delay={800} y={48}>
-                  <Tilt max={2}>
-                    <div className="overflow-hidden rounded-[2.5rem] shadow-pop ring-1 ring-border">
-                      <img
-                        src="/images/about/team.webp"
-                        alt="Three people smiling together over a laptop"
-                        width={1600}
-                        height={899}
-                        decoding="async"
-                        className="block aspect-[16/9] w-full object-cover"
-                      />
-                    </div>
-                  </Tilt>
-                </Reveal>
+              {/* The jigsaw, with tags around it that say what we actually promise.
+                  From lg up the tags are sized in container units (cqw), so they keep their proportions to the
+                  puzzle at every screen size instead of covering it on smaller screens. */}
+              <div className="relative mx-auto mt-4 w-full max-w-[min(86vw,44rem)] text-left [container-type:inline-size] lg:-mt-6 lg:w-[min(58vw,60rem,max(38rem,calc((100svh_-_23.5rem)*1.55)))] lg:max-w-none">
+                <Tilt max={2}>
+                  <PuzzleBoard />
+                </Tilt>
 
-                {/* Stacked under the photo on smaller screens; floating around it from lg up */}
-                <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:contents">
+                {/* Stacked under the puzzle on smaller screens; floating around it from lg up */}
+                <div className="mt-2 grid gap-3 sm:grid-cols-3 lg:contents">
                   <FloatCard
                     depth={-20}
-                    delay={1000}
+                    delay={2300}
                     float={0}
-                    className="lg:absolute lg:top-10 lg:-left-10 lg:w-52 xl:-left-24 xl:w-60"
+                    className="lg:absolute lg:top-[6%] lg:-left-[21%] lg:w-[28cqw]"
                   >
-                    <div className="relative rounded-[1.75rem] bg-foreground px-6 py-5 text-background shadow-pop">
-                      <p className="font-display text-5xl leading-none font-semibold">0%</p>
-                      <p className="mt-3 max-w-[11ch] text-lg leading-tight font-medium">
+                    <div className="relative rounded-[1.75rem] bg-[#1c1c1c] px-6 py-5 text-white shadow-pop ring-1 ring-white/20 lg:rounded-[2.4cqw] lg:px-[2.8cqw] lg:py-[2.2cqw]">
+                      <p className="font-display text-5xl leading-none font-semibold lg:text-[5.6cqw]">
+                        0%
+                      </p>
+                      <p className="mt-3 max-w-[11ch] text-lg leading-tight font-medium lg:mt-[1.3cqw] lg:text-[2.1cqw]">
                         Commission on every deal
                       </p>
-                      <span className="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                        <Check className="size-6" strokeWidth={3} aria-hidden="true" />
+                      <span className="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground lg:right-[2.2cqw] lg:bottom-[2.2cqw] lg:size-[5cqw]">
+                        <Check
+                          className="size-6 lg:size-[2.7cqw]"
+                          strokeWidth={3}
+                          aria-hidden="true"
+                        />
                       </span>
                     </div>
                   </FloatCard>
 
                   <FloatCard
                     depth={26}
-                    delay={1150}
+                    delay={2450}
                     float={1.4}
-                    className="lg:absolute lg:top-[34%] lg:-right-10 lg:w-52 xl:-right-28 xl:w-60"
+                    className="lg:absolute lg:top-[34%] lg:-right-[21%] lg:w-[28cqw]"
                   >
-                    <div className="rounded-[1.75rem] bg-card px-6 py-5 shadow-card ring-1 ring-border">
-                      <p className="flex items-center gap-2.5 font-display text-4xl leading-none font-semibold">
+                    <div className="rounded-[1.75rem] bg-card px-6 py-5 text-foreground shadow-card ring-1 ring-border lg:rounded-[2.4cqw] lg:px-[2.8cqw] lg:py-[2.2cqw]">
+                      <p className="flex items-center gap-2.5 font-display text-4xl leading-none font-semibold lg:gap-[1.1cqw] lg:text-[4.2cqw]">
                         Direct
                         <MessageCircle
-                          className="size-7 fill-primary text-primary"
+                          className="size-7 fill-primary text-primary lg:size-[3.2cqw]"
                           aria-hidden="true"
                         />
                       </p>
-                      <p className="mt-3 max-w-[14ch] text-lg leading-tight font-medium">
+                      <p className="mt-3 max-w-[14ch] text-lg leading-tight font-medium lg:mt-[1.3cqw] lg:text-[2.1cqw]">
                         Call, WhatsApp or email
                       </p>
                     </div>
@@ -424,32 +414,44 @@ function AboutPage() {
 
                   <FloatCard
                     depth={18}
-                    delay={1300}
+                    delay={2600}
                     float={2.6}
-                    className="lg:absolute lg:bottom-8 lg:-left-10 lg:w-56 xl:-left-32 xl:w-64"
+                    className="lg:absolute lg:top-[66%] lg:-left-[22%] lg:w-[29cqw]"
                   >
-                    <div className="relative rounded-[1.75rem] bg-card px-6 py-5 shadow-card ring-1 ring-border">
-                      <p className="font-display text-4xl leading-none font-semibold">Upfront</p>
-                      <p className="mt-3 max-w-[13ch] text-lg leading-tight font-medium">
+                    <div className="relative rounded-[1.75rem] bg-card px-6 py-5 text-foreground shadow-card ring-1 ring-border lg:rounded-[2.4cqw] lg:px-[2.8cqw] lg:py-[2.2cqw]">
+                      <p className="font-display text-4xl leading-none font-semibold lg:text-[4.2cqw]">
+                        Upfront
+                      </p>
+                      <p className="mt-3 max-w-[13ch] text-lg leading-tight font-medium lg:mt-[1.3cqw] lg:text-[2.1cqw]">
                         Starting rates on every profile
                       </p>
-                      <span className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-primary/15 text-primary">
-                        <IndianRupee className="size-5" strokeWidth={2.4} aria-hidden="true" />
+                      <span className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-primary/15 text-primary lg:top-[2.2cqw] lg:right-[2.2cqw] lg:size-[4.4cqw]">
+                        <IndianRupee
+                          className="size-5 lg:size-[2.3cqw]"
+                          strokeWidth={2.4}
+                          aria-hidden="true"
+                        />
                       </span>
                     </div>
                   </FloatCard>
 
                   <FloatCard
                     depth={-14}
-                    delay={1450}
+                    delay={2750}
                     float={3.4}
-                    className="sm:col-span-3 sm:justify-self-center lg:absolute lg:-right-6 lg:bottom-4 xl:-right-12"
+                    className="sm:col-span-3 sm:justify-self-center lg:absolute lg:right-[-14%] lg:bottom-[6%]"
                   >
-                    <div className="inline-flex items-center gap-4 rounded-full bg-card px-7 py-3.5 text-lg font-semibold shadow-card ring-1 ring-border">
+                    <div className="inline-flex items-center gap-4 rounded-full bg-card px-7 py-3.5 text-lg font-semibold text-foreground shadow-card ring-1 ring-border lg:gap-[1.8cqw] lg:px-[3.2cqw] lg:py-[1.6cqw] lg:text-[2cqw]">
                       {HERO_CATEGORIES.map((category, i) => (
-                        <span key={category} className="inline-flex items-center gap-4">
+                        <span
+                          key={category}
+                          className="inline-flex items-center gap-4 lg:gap-[1.8cqw]"
+                        >
                           {i > 0 ? (
-                            <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                            <span
+                              aria-hidden="true"
+                              className="size-1.5 rounded-full bg-primary lg:size-[0.7cqw]"
+                            />
                           ) : null}
                           {category}
                         </span>
