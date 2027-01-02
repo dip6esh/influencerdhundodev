@@ -373,18 +373,18 @@ function AboutPage() {
                     depth={-20}
                     delay={2300}
                     float={0}
-                    className="lg:absolute lg:top-[6%] lg:-left-[21%] lg:w-[28cqw]"
+                    className="lg:absolute lg:top-[41%] lg:-left-[11%] lg:w-[23cqw]"
                   >
-                    <div className="relative rounded-[1.75rem] bg-[#1c1c1c] px-6 py-5 text-white shadow-pop ring-1 ring-white/20 lg:rounded-[2.4cqw] lg:px-[2.8cqw] lg:py-[2.2cqw]">
-                      <p className="font-display text-5xl leading-none font-semibold lg:text-[5.6cqw]">
+                    <div className="relative rounded-[1.75rem] bg-[#1c1c1c] px-6 py-5 text-white shadow-pop ring-1 ring-white/20 lg:rounded-[2cqw] lg:px-[2.3cqw] lg:py-[1.8cqw]">
+                      <p className="font-display text-5xl leading-none font-semibold lg:text-[4.6cqw]">
                         0%
                       </p>
-                      <p className="mt-3 max-w-[11ch] text-lg leading-tight font-medium lg:mt-[1.3cqw] lg:text-[2.1cqw]">
+                      <p className="mt-3 max-w-[11ch] text-lg leading-tight font-medium lg:mt-[1.1cqw] lg:text-[length:max(11.5px,1.75cqw)]">
                         Commission on every deal
                       </p>
-                      <span className="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground lg:right-[2.2cqw] lg:bottom-[2.2cqw] lg:size-[5cqw]">
+                      <span className="absolute right-5 bottom-5 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground lg:right-[1.8cqw] lg:bottom-[1.8cqw] lg:size-[4.1cqw]">
                         <Check
-                          className="size-6 lg:size-[2.7cqw]"
+                          className="size-6 lg:size-[2.2cqw]"
                           strokeWidth={3}
                           aria-hidden="true"
                         />
@@ -396,17 +396,17 @@ function AboutPage() {
                     depth={26}
                     delay={2450}
                     float={1.4}
-                    className="lg:absolute lg:top-[34%] lg:-right-[21%] lg:w-[28cqw]"
+                    className="lg:absolute lg:top-[20.5%] lg:left-[81.5%] lg:w-[23cqw]"
                   >
-                    <div className="rounded-[1.75rem] bg-card px-6 py-5 text-foreground shadow-card ring-1 ring-border lg:rounded-[2.4cqw] lg:px-[2.8cqw] lg:py-[2.2cqw]">
-                      <p className="flex items-center gap-2.5 font-display text-4xl leading-none font-semibold lg:gap-[1.1cqw] lg:text-[4.2cqw]">
+                    <div className="rounded-[1.75rem] bg-card px-6 py-5 text-foreground shadow-card ring-1 ring-border lg:rounded-[2cqw] lg:px-[2.3cqw] lg:py-[1.8cqw]">
+                      <p className="flex items-center gap-2.5 font-display text-4xl leading-none font-semibold lg:gap-[0.9cqw] lg:text-[3.45cqw]">
                         Direct
                         <MessageCircle
-                          className="size-7 fill-primary text-primary lg:size-[3.2cqw]"
+                          className="size-7 fill-primary text-primary lg:size-[2.6cqw]"
                           aria-hidden="true"
                         />
                       </p>
-                      <p className="mt-3 max-w-[14ch] text-lg leading-tight font-medium lg:mt-[1.3cqw] lg:text-[2.1cqw]">
+                      <p className="mt-3 max-w-[14ch] text-lg leading-tight font-medium lg:mt-[1.1cqw] lg:text-[length:max(11.5px,1.75cqw)]">
                         Call, WhatsApp or email
                       </p>
                     </div>
@@ -416,18 +416,18 @@ function AboutPage() {
                     depth={18}
                     delay={2600}
                     float={2.6}
-                    className="lg:absolute lg:top-[66%] lg:-left-[22%] lg:w-[29cqw]"
+                    className="lg:absolute lg:top-[63%] lg:-left-[10.5%] lg:w-[24cqw]"
                   >
-                    <div className="relative rounded-[1.75rem] bg-card px-6 py-5 text-foreground shadow-card ring-1 ring-border lg:rounded-[2.4cqw] lg:px-[2.8cqw] lg:py-[2.2cqw]">
-                      <p className="font-display text-4xl leading-none font-semibold lg:text-[4.2cqw]">
+                    <div className="relative rounded-[1.75rem] bg-card px-6 py-5 text-foreground shadow-card ring-1 ring-border lg:rounded-[2cqw] lg:px-[2.3cqw] lg:py-[1.8cqw]">
+                      <p className="font-display text-4xl leading-none font-semibold lg:text-[3.45cqw]">
                         Upfront
                       </p>
-                      <p className="mt-3 max-w-[13ch] text-lg leading-tight font-medium lg:mt-[1.3cqw] lg:text-[2.1cqw]">
+                      <p className="mt-3 max-w-[13ch] text-lg leading-tight font-medium lg:mt-[1.1cqw] lg:text-[length:max(11.5px,1.75cqw)]">
                         Starting rates on every profile
                       </p>
-                      <span className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-primary/15 text-primary lg:top-[2.2cqw] lg:right-[2.2cqw] lg:size-[4.4cqw]">
+                      <span className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-primary/15 text-primary lg:top-[1.8cqw] lg:right-[1.8cqw] lg:size-[3.6cqw]">
                         <IndianRupee
-                          className="size-5 lg:size-[2.3cqw]"
+                          className="size-5 lg:size-[1.9cqw]"
                           strokeWidth={2.4}
                           aria-hidden="true"
                         />
@@ -439,18 +439,18 @@ function AboutPage() {
                     depth={-14}
                     delay={2750}
                     float={3.4}
-                    className="sm:col-span-3 sm:justify-self-center lg:absolute lg:right-[-14%] lg:bottom-[6%]"
+                    className="sm:col-span-3 sm:justify-self-center lg:absolute lg:-right-[5%] lg:bottom-[9.5%]"
                   >
-                    <div className="inline-flex items-center gap-4 rounded-full bg-card px-7 py-3.5 text-lg font-semibold text-foreground shadow-card ring-1 ring-border lg:gap-[1.8cqw] lg:px-[3.2cqw] lg:py-[1.6cqw] lg:text-[2cqw]">
+                    <div className="inline-flex items-center gap-4 rounded-full bg-card px-7 py-3.5 text-lg font-semibold text-foreground shadow-card ring-1 ring-border lg:gap-[1.5cqw] lg:px-[2.6cqw] lg:py-[1.3cqw] lg:text-[length:max(12px,1.65cqw)]">
                       {HERO_CATEGORIES.map((category, i) => (
                         <span
                           key={category}
-                          className="inline-flex items-center gap-4 lg:gap-[1.8cqw]"
+                          className="inline-flex items-center gap-4 lg:gap-[1.5cqw]"
                         >
                           {i > 0 ? (
                             <span
                               aria-hidden="true"
-                              className="size-1.5 rounded-full bg-primary lg:size-[0.7cqw]"
+                              className="size-1.5 rounded-full bg-primary lg:size-[0.6cqw]"
                             />
                           ) : null}
                           {category}
